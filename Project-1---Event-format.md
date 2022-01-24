@@ -47,4 +47,23 @@ Following are a list of microservices, their ids, and events:
 > microservice-id: ingestor
 > event ids: fileRequest, fileResponse
 
- 
+****
+An example event/message type can be from API Gateway to Registry requesting a list of all user activities for a given user.
+Represented by event: **elves.forecast.registry.userActionsRequest**
+The event might be framed as below:
+```
+{
+    "specversion" : "1.0",
+    "type" : "elves.forecast.registry.userActionsRequest",
+    "source" : "APIGateway",
+    "id" : "993abe4a-7ce0-11ec-90d6-0242ac120003",
+    "time" : "2018-04-05T17:31:00Z",
+    "datacontenttype" : "application/json",
+    "data" : {
+        "userId" : "madhkr",
+        "startTime" : 156247389,
+        "endTime" : 157247389
+    }
+}
+```
+****
