@@ -1,0 +1,50 @@
+# Events format
+
+We follow the standard cloud events spec for all communications between microservices. The spec can be found at [Cloud Events JSON](https://github.com/cloudevents/spec/blob/v1.0.1/json-format.md).
+
+Following is a basic structure of events:
+
+```
+{
+    "specversion" : "1.0",
+    "type" : "com.example.someevent",
+    "source" : "/mycontext",
+    "subject": null,
+    "id" : "C234-1234-1234",
+    "time" : "2018-04-05T17:31:00Z",
+    "comexampleextension1" : "value",
+    "comexampleothervalue" : 5,
+    "datacontenttype" : "application/json",
+    "data" : {
+        "appinfoA" : "abc",
+        "appinfoB" : 123,
+        "appinfoC" : true
+    }
+}
+```
+
+In the above sample event, the **data** field contains the actual payload consumed/produced by the microservice. The remaining fields act as metadata that provides information about the event type, origin, time, etc.
+
+In an _HTTP request_, the **"metadata"**  is sent as part of request/response headers while the **"data"** field is sent as the request/response body.
+
+In the case of _MQ communication_, the entire JSON structure is sent as a message body.
+
+# Event types
+
+Each microservice will have its own message type. However, they all derive from a common message type - **elves.forecast**
+
+Following is the general format for message type:
+
+**elves.forecast.<microservice-id>.<event-id>**
+
+Following are a list of microservices, their ids, and events:
+* registry: 
+> microservice-id: registry
+> event ids: registerUserRequest, listUserRequest, userActionsRequest, logUserActionRequest
+>            registerUserResponse, listUserResponse, userActionsResponse, logUserActionResponse
+
+* data ingestor: 
+> microservice-id: ingestor
+> event ids: fileRequest, fileResponse
+
+ 
