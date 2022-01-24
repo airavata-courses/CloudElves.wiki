@@ -48,6 +48,7 @@ Following are a list of microservices, their ids, and events:
 > event ids: fileRequest, fileResponse
 
 ****
+# Sample Event
 An example event/message type can be from API Gateway to Registry requesting a list of all user activities for a given user.
 Represented by event: **elves.forecast.registry.userActionsRequest**
 The event might be framed as below:
@@ -66,4 +67,12 @@ The event might be framed as below:
     }
 }
 ```
+****
+
+****
+# References
+* https://github.com/cloudevents/spec/blob/v1.0.1/json-format.md
+* https://github.com/cloudevents/sdk-python/tree/705e8b41004dba4f9a2dda0993205f9d610c7161
+* https://github.com/cloudevents/sdk-java
+* https://github.com/cloudevents/sdk-go
 ****
