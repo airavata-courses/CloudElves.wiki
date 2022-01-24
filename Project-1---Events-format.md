@@ -68,8 +68,6 @@ The event might be framed as below:
 }
 ```
 ****
-
-****
 # References
 * https://github.com/cloudevents/spec/blob/v1.0.1/json-format.md
 * https://github.com/cloudevents/sdk-python/tree/705e8b41004dba4f9a2dda0993205f9d610c7161
