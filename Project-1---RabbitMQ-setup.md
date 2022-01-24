@@ -1,3 +1,5 @@
+# Prerequisites
+
 Install docker-compose using this link - [docker compose](https://docs.docker.com/compose/cli-command/)
 
 # Running RabbitMQ on docker
