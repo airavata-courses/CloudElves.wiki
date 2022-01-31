@@ -7,7 +7,7 @@
 3) matplotlib
 4) requests
 5) tempfile
-6) pyart (!pip3 install arm_pyart)
+6) arm_pyart
 7) pytz
 8) os
 9) rest_framework
