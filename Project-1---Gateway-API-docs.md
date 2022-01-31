@@ -72,3 +72,42 @@ userId: userId for whom details is requested for.
     }
 ]
 ```
+
+
+# APIs provided by the data ingestor microservice
+
+## /getdata
+
+API gets the data from the S3 bucket for further processing
+
+**sample usage**: http://localhost:8000/getdata?year=2000&month=03&day=31&starttime=17&endtime=19&radar=KTLX&id=292
+
+**Request parameters:**
+
+year : year for the data requested
+month : month for the data requested
+day : day for the data requested
+starttime : starttime for the data requested
+endtime : endtime for the data requested
+radar : radar (station) for the data requested
+id : id for the data requested
+
+**Response:**
+
+`{
+    "data": "id.png"
+}`
+
+## /getimage
+
+API gets the filename of the image 
+
+**sample usage**: http://localhost:8000/getimage?
+
+**Request parameters:**
+
+filename : name of the file
+
+**Response:**
+
+The output will be the id.png file
