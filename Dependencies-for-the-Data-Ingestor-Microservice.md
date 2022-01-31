@@ -1,0 +1,10 @@
+### Below are the dependencies for the Data Ingestor microservice:
+
+1) nexradaws 
+2) datetime
+3) matplotlib
+4) requests
+5) tempfile
+6) pyart (!pip3 install arm_pyart)
+7) pytz
+8) os
