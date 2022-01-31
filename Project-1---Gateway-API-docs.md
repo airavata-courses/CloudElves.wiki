@@ -62,12 +62,12 @@ userId: userId for whom details is requested for.
         "status": 0
     },
     {
-        "id": "93e26d4d-639d-4d3d-82d9-21438163b986",
+        "id": "87ae0e08-4c71-4f7c-bba4-afee1633727f",
         "userId": "madhkr",
         "serviceId": "registry",
-        "action": "getUser",
+        "action": "getAppLogs",
         "timestamp": "2022-01-31",
-        "comments": "successfully queried user details",
+        "comments": "successfully queried logs",
         "status": 0
     }
 ]
