@@ -12,7 +12,8 @@
 9) os
 10) rest_framework
 
-Run the following: `!pip3 install django nexradaws datetime matplotlib requests tempfile arm_pyart pytz rest_framework`
+Open this [file](https://github.com/airavata-courses/CloudElves/blob/project_1/feature_ingestor/ayush/ingestor/requirements.txt) and run the command to install all dependencies
+
 
 #### **Data Registry Microservice**:
 
