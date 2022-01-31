@@ -85,12 +85,19 @@ API gets the data from the S3 bucket for further processing
 **Request parameters:**
 
 year : year for the data requested
+
 month : month for the data requested
+
 day : day for the data requested
+
 starttime : starttime for the data requested
+
 endtime : endtime for the data requested
+
 radar : radar (station) for the data requested
+
 id : id for the data requested
+
 
 **Response:**
 
