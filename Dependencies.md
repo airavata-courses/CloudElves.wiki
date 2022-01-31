@@ -19,3 +19,6 @@
 
 #### **Frontend UI (React.JS)**:
 
+1) Install node package from [Node.js](https://nodejs.org/en/download/)
+2) Run `npm install` (Node package manager)
+3) Run `npm start` into the forecast-ui directory
