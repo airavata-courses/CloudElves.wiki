@@ -46,7 +46,7 @@ Following lists specific tasks related to each microservice.
 * Decide on database used and finalize database design.
 * Come up with APIs to be used to expose data available in database.
 
-## Data Ingestor (Madhavan Kalkunte Ramachandra)	
+## Data Ingestor (Ayush Sanghavi)	
 * Figure out the url formation to access weather data given user input and validate the formed url.
 * Determine how to pass this information along to storm detecter microservice
 
@@ -55,22 +55,22 @@ Following lists specific tasks related to each microservice.
 * Figure out what are the available options and decide which suits our usecase.
 * How to configure and deploy it in a containerized fashion
 
-## Forecast Trigger (Ayush Sanghavi)
+## Forecast Trigger 
 * Understand how to decide whether to run forecasts or not.
 * Basic track: Understand how to mock these decisions.
 * Advanced track: Understand how to make these decisions using data.
 
-## Storm Clustering (Ayush Sanghavi)	
+## Storm Clustering (Ayush Sanghavi)
 * Understand how to group storm events into spatial clusters using Density based clustering algorithm.
 * Basic track: Understand the output data format and how to mock it
 * Advanced track: How to port existing C++ libraries to achieve the same task.
 
-## Weather forecast (Ayush Sanghavi)	 
+## Weather forecast 
 * Understand how to run weather forecast and what the output will look like.
 * Basic track: Mock the output
 * Advanced track: Invoke apache airavata api to laucn WRF application and track progress.
 
-## Storm Detection (Ayush Sanghavi)	
+## Storm Detection	
 * Understand the data provided by the NEXRAD weather data and how we can detect storm using it.
 * Basic track: Determine how to mock the data and output dummy kml.
 * Advanced track: Figure out how to port existing C++ libraries to achieve the same task.
