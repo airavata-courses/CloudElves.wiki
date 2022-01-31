@@ -10,3 +10,8 @@
 6) pyart (!pip3 install arm_pyart)
 7) pytz
 8) os
+
+#### **Data Registry Microservice**:
+
+
+#### **API Gateway Microservice**:
