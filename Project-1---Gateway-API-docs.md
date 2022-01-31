@@ -60,7 +60,8 @@ userId: userId for whom details is requested for.
         "timestamp": "2022-01-31",
         "comments": "successfully queried user details",
         "status": 0
-    },{
+    },
+    {
         "id": "93e26d4d-639d-4d3d-82d9-21438163b986",
         "userId": "madhkr",
         "serviceId": "registry",
