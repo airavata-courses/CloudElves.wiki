@@ -1,6 +1,6 @@
-### Dependencies and packages for various mircoservices
+### Dependencies and packages for various Mircoservices
 
-### **Data Ingestor Microservice**:
+#### **Data Ingestor Microservice**:
 
 1) nexradaws 
 2) datetime
