@@ -17,5 +17,5 @@
 #### **API Gateway Microservice**:
 
 
-#### **Frontend UI : (React.JS)**:
+#### **Frontend UI (React.JS)**:
 
