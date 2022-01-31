@@ -3,4 +3,3 @@
 - It will then validate the query and download first four scans of the specified hour of the date.
 - Downloads the desired data, and plots it accordingly.
 
-![](./Downloads/dataIngestor.drawio.png)
