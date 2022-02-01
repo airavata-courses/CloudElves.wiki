@@ -102,7 +102,9 @@ id : id for the data requested
 **Response:**
 
 `{
+
     "data": "id.png"
+
 }`
 
 ## /getimage
