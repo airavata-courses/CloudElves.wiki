@@ -101,9 +101,9 @@ id : id for the data requested
 
 **Response:**
 
-`{
+```{
     "data": "id.png"
-}`
+}```
 
 ## /getimage
 
@@ -134,9 +134,11 @@ No request parameters
 
 **Response:**
 
-`{
+```
+{
     "storm_detected": true
-}`
+}
+```
 
 Response will switch between true and false
 
