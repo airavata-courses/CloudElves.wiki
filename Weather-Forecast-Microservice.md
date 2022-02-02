@@ -1,0 +1,2 @@
+- This microservice will mimic weather forecasting for now.
+- It contains two APIs, one for detecting whether the storm is detected or not, and the other for the weather forecast.
