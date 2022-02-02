@@ -140,4 +140,25 @@ No request parameters
 
 Response will switch between true and false
 
+## /forecast
+
+API returns weather data
+
+**sample usage**: http://localhost:8001/forecast
+
+**Request parameters:**
+
+No request parameters
+
+**Response:**
+
+`{
+    "weather data": {
+        "min_temp": 60,
+        "max_temp": 108,
+        "pressure": 0,
+        "humidity": 160
+    }
+}`
+
 
