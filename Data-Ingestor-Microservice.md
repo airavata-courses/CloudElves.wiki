@@ -4,5 +4,4 @@
 - Downloads the desired data, and plots it accordingly and downloads the plot in the server side file system.
 - Below is the visual of the service: 
 
-
-![](https://github.com/airavata-courses/CloudElves/blob/project_1/feature_ingestor/ayush/documents/dataIngestor.drawio(1).png)
+![Diagram](https://github.com/airavata-courses/CloudElves/blob/project_1/feature_ingestor/ayush/documents/dataIngestor.drawio%20(1).png)
