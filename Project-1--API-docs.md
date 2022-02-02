@@ -118,3 +118,26 @@ filename : name of the file
 **Response:**
 
 The output will be the id.png file
+
+
+# APIs provided by weather forecasting microservice
+
+## /stormclustering
+
+API returns a random boolean value to detect storm clustering
+
+**sample usage**: http://localhost:8001/stormclustering
+
+**Request parameters:**
+
+No request parameters
+
+**Response:**
+
+`{
+    "storm_detected": true
+}`
+
+Response will switch between true and false
+
+
