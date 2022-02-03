@@ -316,6 +316,24 @@ filename : name of the file
 
 The output will be the id.png file
 
+## /health
+
+API returns an OK message
+
+**sample usage**: http://localhost:8000/health
+
+**Request parameters:**
+
+No request parameters
+
+**Response:**
+
+```
+{
+    "Health": OK
+}
+```
+
 
 # APIs provided by weather forecasting microservice
 
@@ -366,7 +384,7 @@ No request parameters
 
 API returns an OK message
 
-**sample usage**: http://localhost:8000/health and http://localhost:8001/health
+**sample usage**: http://localhost:8001/health
 
 **Request parameters:**
 
