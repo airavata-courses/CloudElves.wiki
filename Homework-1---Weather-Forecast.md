@@ -80,6 +80,38 @@ name: username ACC. to google
 email: user's gmail id
 ```
 
+### /data (POST request)
+
+Provides the weather data
+
+#### Request:
+
+```
+{
+    "year": 2022,
+    "month": 2,
+    "day": 2,
+    "startTime": 1643807400279,
+    "endTime": 1643807400279,
+    "radarStation": "KAKQ"
+}
+```
+
+#### Response:
+````
+{
+  "imageUrl": "url-of-plot",
+  "stormExists": True/False,
+  "weatherForecast": {
+                       "min_temp": 10,
+                       "max_temp": 50,
+                       "humidity": 100,
+                       "pressure": 15,
+                       "weather_description": "clear"
+                     } 
+}
+````
+
 ### /getUser
 
 api provides user details
