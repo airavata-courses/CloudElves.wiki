@@ -365,9 +365,9 @@ No request parameters
 
 # Prerequisites for installing weather forecast system:
 
-* [Installing java 11 on mac, windows and linux] https://www.tutorialcup.com/java/install-java-11.htm
-* [Installing maven on mac, windows, and linux] (https://www.baeldung.com/install-maven-on-windows-linux-mac)
-* [Installing docker on mac, windows, and linux] (https://gist.github.com/rstacruz/297fc799f094f55d062b982f7dac9e41)
+* [Installing java 11 on mac, windows and linux](https://www.tutorialcup.com/java/install-java-11.htm)
+* [Installing maven on mac, windows, and linux](https://www.baeldung.com/install-maven-on-windows-linux-mac)
+* [Installing docker on mac, windows, and linux](https://gist.github.com/rstacruz/297fc799f094f55d062b982f7dac9e41)
 * [Installing python3 on mac, windows, and linux]()
 * [Installing npm on mac, windows, and linux]()
 
