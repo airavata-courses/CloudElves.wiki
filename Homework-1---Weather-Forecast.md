@@ -306,7 +306,7 @@ id : id for the data requested
 
 API gets the filename of the image 
 
-**sample usage**: http://localhost:8000/getimage?
+**sample usage**: http://localhost:8000/getimage
 
 **Request parameters:**
 
@@ -360,6 +360,23 @@ No request parameters
         "pressure": 0,
         "humidity": 160
     }
+}
+```
+## /health
+
+API returns an OK message
+
+**sample usage**: http://localhost:8000/health and http://localhost:8001/health
+
+**Request parameters:**
+
+No request parameters
+
+**Response:**
+
+```
+{
+    "Health": OK
 }
 ```
 
