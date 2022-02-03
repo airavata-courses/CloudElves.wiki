@@ -60,4 +60,19 @@ Following lists specific tasks related to each microservice.
 * Understand how to run weather forecasts and what the output will look like.
 * Mock the output for weather forecast data.
 
+# Deploying the weather forecast system:
 
+## Database setup
+We are using postgres as our database to store user details and logs of user activities.
+
+Postgres can be set up in a docker container with following steps:
+
+## pull the docker image
+```
+docker pull postgres
+```
+
+## run the docker container
+```
+docker run --name elves-postgres -p 5000:5432 -e POSTGRES_PASSWORD=cloudelves -d postgres
+```
