@@ -20,3 +20,9 @@ Open this [file](https://github.com/airavata-courses/CloudElves/blob/project_1/f
 1) Install node package from [Node.js](https://nodejs.org/en/download/)
 2) Run `npm install` (Node package manager)
 3) Run `npm start` into the forecast-ui directory
+
+
+#### Java
+
+https://mkyong.com/java/how-to-install-java-on-mac-osx/
+https://mkyong.com/maven/install-maven-on-mac-osx/
