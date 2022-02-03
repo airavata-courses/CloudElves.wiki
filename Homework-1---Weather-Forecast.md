@@ -52,7 +52,7 @@ Following lists specific tasks related to each microservice.
 * Figure out the URL formation to access weather data given user input and validate the formed URL.
 * Determine how to pass this information along to storm detecter microservice
 
-## Forecast 
+## Forecast (Ayush Sanghavi)
 * Understand how to decide whether to run forecasts or not.
 * Understand how to mock these decisions.
 * Understand how to group storm events into spatial clusters using a Density-based clustering algorithm.
@@ -76,3 +76,120 @@ docker pull postgres
 ```
 docker run --name elves-postgres -p 5000:5432 -e POSTGRES_PASSWORD=cloudelves -d postgres
 ```
+
+## Registry Microservice
+Next, we must set up the registry microservice, which is responsible for storing user details and logs of user activities.
+
+To set up the registry first clone the [CloudElves](https://github.com/airavata-courses/CloudElves.git) repository and checkout [Homework1-release-registry](https://github.com/airavata-courses/CloudElves/tree/Homework1-release-registry) branch by running the below commands:
+
+```
+git clone https://github.com/airavata-courses/CloudElves.git
+cd CloudElves
+git checkout Homework1-release-registry
+```
+
+Then, run the following command to build a runnable jar and docker container from it.
+
+**Note: Following commands needs to be executed from the root directory of project (same level as pom.xml)**
+```
+mvn clean package
+```
+
+this will create a runnable jar in the target/ folder
+
+create the docker image with the following command:
+
+```
+docker build -t cloud-elves/registry .
+```
+
+The docker image can be executed with the following command
+
+```
+docker run -d --net=host --name registry  cloud-elves/registry
+```
+
+**PS: above command will run registry microservice on port 8080, you can verify by hitting the [health endpoint](http://localhost:8080/actuator/health)**
+
+## Ingestor Microservice
+
+
+```
+docker build -t cloud-elves/ingestor .
+```
+
+The docker image can be executed with the following command
+
+```
+docker run -d --net=host --name ingestor  cloud-elves/ingestor
+```
+
+**PS: above command will run ingestor microservice on port 8000, you can verify by hitting the [health endpoint](http://localhost:8000/health)**
+
+
+## Forecast Microservice
+
+
+```
+docker build -t cloud-elves/forecast .
+```
+
+The docker image can be executed with the following command
+
+```
+docker run -d --net=host --name forecast  cloud-elves/forecast
+```
+
+**PS: above command will run forecast microservice on port 8001, you can verify by hitting the [health endpoint](http://localhost:8001/health)**
+
+
+## Gateway Microservice
+Next, we must set up the gateway microservice, which is responsible for exposing user-facing APIS.
+
+To set up the gateway first clone the [CloudElves](https://github.com/airavata-courses/CloudElves.git) repository and checkout [Homework1-release-gateway](https://github.com/airavata-courses/CloudElves/tree/Homework1-release-gateway) branch by running the below commands:
+
+```
+git clone https://github.com/airavata-courses/CloudElves.git
+cd CloudElves
+git checkout Homework1-release-gateway
+```
+
+Then, run the following command to build a runnable jar and docker container from it.
+
+**Note: Following commands needs to be executed from the root directory of the project (same level as pom.xml)**
+```
+mvn clean package
+```
+
+this will create a runnable jar in the target/ folder
+
+create the docker image with the following command:
+
+```
+docker build -t cloud-elves/gateway .
+```
+
+The docker image can be executed with the following command
+
+```
+docker run -d --net=host --name gateway  cloud-elves/gateway
+```
+
+**PS: above command will run gateway microservice on port 8082, you can verify by hitting the [health endpoint](http://localhost:8082/actuator/health)**
+
+
+## Frontend / UI
+
+Finally, we can deploy the UI with the following commands
+
+```
+docker build -t cloud-elves/ui .
+```
+
+The docker image can be executed with the following command
+
+```
+docker run -d --net=host --name ui  cloud-elves/ui
+```
+
+**PS: above command will run gateway microservice on port 3001, you can verify by hitting the [UI endpoint](http://localhost:3001/home)**
