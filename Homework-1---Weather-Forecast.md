@@ -404,7 +404,7 @@ No request parameters
 * [Installing maven on mac, windows, and linux](https://www.baeldung.com/install-maven-on-windows-linux-mac)
 * [Installing docker on mac, windows, and linux](https://gist.github.com/rstacruz/297fc799f094f55d062b982f7dac9e41)
 * [Installing python3 on mac, windows, and linux](https://www.python.org/downloads/)
-* [Installing npm on mac, windows, and linux]()
+* [Installing npm on mac, windows, and linux](https://nodejs.org/en/)
 
 # Deploying the weather forecast system:
 
