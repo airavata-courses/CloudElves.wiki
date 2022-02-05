@@ -563,4 +563,4 @@ The docker image can be executed with the following command:
 docker run -it -d --net=host --rm -p 3001:3001 --name ui  cloud-elves/ui
 ```
 
-**PS: above command will run gateway microservice on port 3001, you can verify by hitting the [UI endpoint](http://localhost:3001/home)**
+**PS: above command will run cloud weather app on port 3001, you can verify by hitting the [UI endpoint](http://localhost:3001/home)**
