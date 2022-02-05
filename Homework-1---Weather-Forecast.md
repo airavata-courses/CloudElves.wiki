@@ -35,7 +35,7 @@ Following lists specific tasks related to each microservice.
 
 
 ## UI and User Authentication (Navkar Shah)
-* Come up with the UI design.
+* Create a draft of the User Interface and decide the library or framework to be used.
 * Decide how to work with Authentication
 * Advanced track: using - http://arm-doe.github.io/pyart/ to plot weather data
 
