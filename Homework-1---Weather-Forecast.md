@@ -46,7 +46,7 @@ Following lists specific tasks related to each microservice.
 * We have used Google's OAuth for user authentication. This allows users to fetch their previous search logs.
 * Once the user provides valid input and hits the Find button, the app communicates with our API gateway to retrieve the relevant data and display it on our UI.
 * Here is an outline diagram of what our web app looks like.
-
+![UI Diagram](https://github.com/airavata-courses/CloudElves/blob/Develop-ui/forecast-ui/documents/UI_diagram.jpeg)
 
 ## Registry (Madhavan Kalkunte Ramachandra)	
 * Decide on the database used and finalize database design.
