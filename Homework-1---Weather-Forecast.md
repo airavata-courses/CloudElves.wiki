@@ -543,6 +543,16 @@ docker run -d --net=host --name gateway  cloud-elves/gateway
 
 Finally, we can deploy the UI with the following commands
 
+To set up the UI which is a React App first clone the [CloudElves](https://github.com/airavata-courses/CloudElves.git) repository and checkout [Homework1-release-ui](https://github.com/airavata-courses/CloudElves/tree/Homework1-release-ui) branch by running the below commands:
+
+```
+git clone https://github.com/airavata-courses/CloudElves.git
+cd CloudElves
+git checkout Homework1-release-ui
+```
+
+create the docker image with the following command:
+
 ```
 docker build -t cloud-elves/ui .
 ```
@@ -550,7 +560,7 @@ docker build -t cloud-elves/ui .
 The docker image can be executed with the following command
 
 ```
-docker run -d --net=host --name ui  cloud-elves/ui
+docker run -d --net=host --name gateway  cloud-elves/ui
 ```
 
 **PS: above command will run gateway microservice on port 3001, you can verify by hitting the [UI endpoint](http://localhost:3001/home)**
