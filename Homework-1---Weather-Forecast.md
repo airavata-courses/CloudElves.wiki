@@ -39,7 +39,7 @@ Following lists specific tasks related to each microservice.
 * Decide how to work with Authentication
 * Advanced track: using - http://arm-doe.github.io/pyart/ to plot weather data.
 
-###About:
+### About:
 * The User Interface is a web application that is the point of entry for any user who wishes to use our service.
 * The web app has been developed using **JavaScript's** popular library **React**.
 * This web app provides an interface for the user to fetch weather data by providing the desired date, time, and radar station.
