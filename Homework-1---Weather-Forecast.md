@@ -37,7 +37,16 @@ Following lists specific tasks related to each microservice.
 ## UI and User Authentication (Navkar Shah)
 * Create a draft of the User Interface and decide the library or framework to be used.
 * Decide how to work with Authentication
-* Advanced track: using - http://arm-doe.github.io/pyart/ to plot weather data
+* Advanced track: using - http://arm-doe.github.io/pyart/ to plot weather data.
+
+###About:
+* The User Interface is a web application that is the point of entry for any user who wishes to use our service.
+* The web app has been developed using **JavaScript's** popular library **React**.
+* This web app provides an interface for the user to fetch weather data by providing the desired date, time, and radar station.
+* We have used Google's OAuth for user authentication. This allows users to fetch their previous search logs.
+* Once the user provides valid input and hits the Find button, the app communicates with our API gateway to retrieve the relevant data and display it on our UI.
+* Here is an outline diagram of what our web app looks like.
+
 
 ## Registry (Madhavan Kalkunte Ramachandra)	
 * Decide on the database used and finalize database design.
