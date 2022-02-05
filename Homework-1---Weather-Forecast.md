@@ -554,13 +554,13 @@ git checkout Homework1-release-ui
 create the docker image with the following command:
 
 ```
-docker build -t cloud-elves/ui .
+docker build -t cloud-elves/ui . 
 ```
 
-The docker image can be executed with the following command
+The docker image can be executed with the following command:
 
 ```
-docker run -d --net=host --name gateway  cloud-elves/ui
+docker run -it -d --net=host --rm -p 3001:3001 --name ui  cloud-elves/ui
 ```
 
 **PS: above command will run gateway microservice on port 3001, you can verify by hitting the [UI endpoint](http://localhost:3001/home)**
