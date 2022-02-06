@@ -10,9 +10,13 @@ Following are the functionalities that our system must provide:
 4. Perform storm clustering
 5. Perform weather forecasts.
 
-High-Level Architecture
+# Napkin Diagram
 
-![Architecture Diagram](https://github.com/airavata-courses/CloudElves/blob/project_1/feature_registry/madhavan/docs/arch.jpg)
+![Napkin Diagram](https://github.com/airavata-courses/CloudElves/blob/Develop-docs/docs/napkin.jpg)
+
+# High-Level Architecture
+
+![Architecture Diagram](https://github.com/airavata-courses/CloudElves/blob/Develop-docs/docs/arch.jpg)
 
 The components of the architecture and their functionalities are as follows:
 
