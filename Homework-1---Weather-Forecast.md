@@ -440,7 +440,7 @@ docker pull postgres
 
 ## run the docker container
 ```
-docker run --name elves-postgres -p 5000:5432 -e POSTGRES_PASSWORD=cloudelves -d postgres
+docker run --name elves-postgres -p 5001:5432 -e POSTGRES_PASSWORD=cloudelves -d postgres
 ```
 
 ## Registry Microservice
@@ -472,7 +472,7 @@ docker build -t cloud-elves/registry .
 The docker image can be executed with the following command
 
 ```
-docker run -d --net=host --name registry  cloud-elves/registry
+docker run -e db.port=5001 -d --net=host --name registry  cloud-elves/registry
 ```
 
 **PS: above command will run registry microservice on port 8080, you can verify by hitting the [health endpoint](http://localhost:8080/actuator/health)**
