@@ -409,7 +409,7 @@ No request parameters
     }
 }
 ```
-## /health
+### /health
 
 API returns an OK message
 
