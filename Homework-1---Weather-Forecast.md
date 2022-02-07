@@ -104,7 +104,7 @@ email: user's gmail id
 
 Provides the weather data
 
-#### Request:
+**Request**:
 
 ```
 {
@@ -117,7 +117,7 @@ Provides the weather data
 }
 ```
 
-#### Response:
+**Response**:
 ````
 {
   "imageUrl": "url-of-plot",
@@ -139,8 +139,9 @@ api provides user details
 **sample usage**: http://localhost:8082/getUser?userId=madhkr
 
 **Request parameters:**
-
-**userId**: userId for whom details is requested for.
+```
+userId: userId for whom details is requested for.
+```
 
 **Response:**
 
@@ -161,8 +162,9 @@ api provides a list of user activity logs
 **sample usage**: http://localhost:8082/getLogs?userId=madhkr
 
 **Request parameters:**
-
+```
 userId: userId for whom details is requested for.
+```
 
 **Response:**
 
@@ -204,8 +206,9 @@ userId: userId for whom details is requested for.
 returns activity log for a specified user
 
 **Request parameters:**
-**userId**: userId for whom log is requested
-
+```
+userId: userId for whom log is requested
+```
 
 **Response:**
 
@@ -245,7 +248,7 @@ returns activity log for a specified user
 
 Adds a user activity log to database
 
-#### Request:
+**Request**:
 
 ```
 {
@@ -259,7 +262,7 @@ Adds a user activity log to database
 }
 ```
 
-#### Response:
+**Response**:
 
 ```
 {
@@ -272,7 +275,7 @@ Adds a user activity log to database
 
 Adds a user to database
 
-#### Request:
+**Request**:
 ```
 {
     "userId": "madhkr",
@@ -282,7 +285,7 @@ Adds a user to database
 }
 ```
 
-#### Response:
+**Response**:
 ```
 {
    "message": "successfully added user",
@@ -300,7 +303,7 @@ API gets the data from the S3 bucket for further processing
 **sample usage**: http://localhost:8000/getdata?year=2000&month=03&day=31&starttime=17&endtime=19&radar=KTLX&id=292
 
 **Request parameters:**
-
+```
 year : year for the data requested
 
 month : month for the data requested
@@ -314,7 +317,7 @@ endtime : endtime for the data requested
 radar : radar (station) for the data requested
 
 id : id for the data requested
-
+```
 
 **Response:**
 
@@ -326,11 +329,14 @@ id : id for the data requested
 
 API gets the filename of the image 
 
-**sample usage**: http://localhost:8000/getimage
+**Request**
+```
+sample usage: http://localhost:8000/getimage
 
-**Request parameters:**
+Request parameters:
 
 filename : name of the file
+```
 
 **Response:**
 
@@ -381,11 +387,14 @@ Response will switch between true and false
 
 API returns weather data
 
-**sample usage**: http://localhost:8001/forecast
+**Request**
+```
+sample usage: http://localhost:8001/forecast
 
-**Request parameters:**
+Request parameters:
 
 No request parameters
+```
 
 **Response:**
 
@@ -428,6 +437,12 @@ No request parameters
 
 # Deploying the weather forecast system:
 
+## Creating a local bridge
+
+```
+docker network create elves-network
+```
+
 ## Database setup
 We are using postgres as our database to store user details and logs of user activities.
 
@@ -440,7 +455,7 @@ docker pull postgres
 
 ## run the docker container
 ```
-docker run --name elves-postgres -p 5001:5432 -e POSTGRES_PASSWORD=cloudelves -d postgres
+docker run --net elves-network --name elves-postgres -p 5001:5432 -e POSTGRES_PASSWORD=cloudelves -d postgres
 ```
 
 ## Registry Microservice
@@ -472,7 +487,7 @@ docker build -t cloud-elves/registry .
 The docker image can be executed with the following command
 
 ```
-docker run -e db.port=5001 -d --net=host --name registry  cloud-elves/registry
+docker run -d -e db.host=elves-postgres -e db.port=5001 -p 8080:8080 --net elves-network --name registry  cloud-elves/registry
 ```
 
 **PS: above command will run registry microservice on port 8080, you can verify by hitting the [health endpoint](http://localhost:8080/actuator/health)**
@@ -487,7 +502,7 @@ docker build -t cloud-elves/ingestor .
 The docker image can be executed with the following command
 
 ```
-docker run -d --net=host --name ingestor  cloud-elves/ingestor
+docker run --rm -d --net elves-network -p 8000:8000 --name ingestor  cloud-elves/ingestor
 ```
 
 **PS: above command will run ingestor microservice on port 8000, you can verify by hitting the [health endpoint](http://localhost:8000/health)**
@@ -502,7 +517,7 @@ docker build -t cloud-elves/forecast .
 The docker image can be executed with the following command
 
 ```
-docker run -d --net=host --name forecast  cloud-elves/forecast
+docker run --rm -d --net elves-network -p 8001:8001 --name forecast  cloud-elves/forecast
 ```
 
 **PS: above command will run forecast microservice on port 8001, you can verify by hitting the [health endpoint](http://localhost:8001/health)**
@@ -515,7 +530,7 @@ To set up the gateway first clone the [CloudElves](https://github.com/airavata-c
 
 ```
 git clone https://github.com/airavata-courses/CloudElves.git
-cd CloudElves
+cd CloudElves/gateway
 git checkout Homework1-release-gateway
 ```
 
@@ -537,7 +552,7 @@ docker build -t cloud-elves/gateway .
 The docker image can be executed with the following command
 
 ```
-docker run -d --net=host --name gateway  cloud-elves/gateway
+docker run --rm -d --net elves-network -p 8082:8082 --name gateway  cloud-elves/gateway
 ```
 
 **PS: above command will run gateway microservice on port 8082, you can verify by hitting the [health endpoint](http://localhost:8082/actuator/health)**
@@ -564,7 +579,7 @@ docker build -t cloud-elves/ui .
 The docker image can be executed with the following command:
 
 ```
-docker run -it -d --net=host --rm -p 3001:3001 --name ui  cloud-elves/ui
+docker run -it -d --net elves-network --rm -p 3001:3001 --name ui  cloud-elves/ui
 ```
 
 **PS: above command will run cloud weather app on port 3001, you can verify by hitting the [UI endpoint](http://localhost:3001/home)**
