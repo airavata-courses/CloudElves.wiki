@@ -448,12 +448,12 @@ We are using postgres as our database to store user details and logs of user act
 
 Postgres can be set up in a docker container with following steps:
 
-## pull the docker image
+**pull the docker image**
 ```
 docker pull postgres
 ```
 
-## run the docker container
+**run the docker container**
 ```
 docker run --net elves-network --name elves-postgres -p 5001:5432 -e POSTGRES_PASSWORD=cloudelves -d postgres
 ```
