@@ -325,7 +325,7 @@ id : id for the data requested
     "data": "id.png"
 }`
 
-## /getimage
+### /getimage
 
 API gets the filename of the image 
 
@@ -342,7 +342,7 @@ filename : name of the file
 
 The output will be the id.png file
 
-## /health
+### /health
 
 API returns an OK message
 
@@ -361,9 +361,9 @@ No request parameters
 ```
 
 
-# APIs provided by weather forecasting microservice
+## APIs provided by weather forecasting microservice
 
-## /stormclustering
+### /stormclustering
 
 API returns a random boolean value to detect storm clustering
 
@@ -383,7 +383,7 @@ No request parameters
 
 Response will switch between true and false
 
-## /forecast
+### /forecast
 
 API returns weather data
 
