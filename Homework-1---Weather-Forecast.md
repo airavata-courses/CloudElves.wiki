@@ -572,7 +572,7 @@ docker build -t cloud-elves/gateway .
 The docker image can be executed with the following command
 
 ```
-docker run --rm -d --net elves-network -p 8082:8082 --name gateway  cloud-elves/gateway
+docker run --rm -d --net elves-network -e forecaster.host=forecast -p 8082:8082 --name gateway cloud-elves/gateway
 ```
 
 **PS: above command will run gateway microservice on port 8082, you can verify by hitting the [health endpoint](http://localhost:8082/actuator/health)**
