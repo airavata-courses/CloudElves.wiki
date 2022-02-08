@@ -514,6 +514,11 @@ docker run -d -e db.host=elves-postgres -e db.port=5432 -p 8080:8080 --net elves
 
 ## Ingestor Microservice
 
+```
+git clone https://github.com/airavata-courses/CloudElves.git
+cd CloudElves
+git checkout Homework1-release-ingestor
+```
 
 ```
 docker build -t cloud-elves/ingestor .
@@ -529,6 +534,11 @@ docker run --rm -d --net elves-network -p 8000:8000 --name ingestor  cloud-elves
 
 ## Forecast Microservice
 
+```
+git clone https://github.com/airavata-courses/CloudElves.git
+cd CloudElves
+git checkout Homework1-release-forecast
+```
 
 ```
 docker build -t cloud-elves/forecast .
