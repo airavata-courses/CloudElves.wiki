@@ -455,6 +455,8 @@ No request parameters
 
 # Deploying the weather forecast system:
 
+# NOTE : GO TO YOUR DOCKER DESKTOP --> GO TO SETTINGS --> GO TO RESOURCES --> INCREASE MEMORY TO 8 GB
+
 ## Creating a local bridge
 
 ```
