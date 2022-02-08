@@ -24,7 +24,7 @@ The components of the architecture and their functionalities are as follows:
 * **API Gateway**: An API gateway is an API management tool that sits between a client and a collection of backend services. An API gateway acts as a reverse proxy to accept all application programming interface (API) calls, aggregate the various services required to fulfill them, and return the appropriate result.
 * **Data Ingestor**: Microservice that accepts user inputs - Date, Time, and NEXRAD station name - and outputs a URL corresponding to file containing weather data.
 * **Registry Service**: A central microservice that registers every action performed by the system and logs it. Also, it makes these logs queriable by users.
-* **Forecast Service**: Microservice that gives a weather data file, analyses it and detects a storm using characteristics such as reflectivity. This can be done using existing C++ libraries or approaches such as Connected Component Analysis. This Microservice also groups all the storm events detected into spatial clusters using a Density-based clustering algorithm. It can be achieved using existing C++ libraries. Further, it determines whether or not to run weather forecasts and performs actual weather forecasts based on trigger by forecast trigger service.
+* **Forecast Service**: Microservice that gives a weather data file, analyses it and detects a storm using characteristics such as reflectivity. This can be done using existing C++ libraries or approaches such as Connected Component Analysis. This Microservice also groups all the storm events detected into spatial clusters using a Density-based clustering algorithm. It can be achieved using existing C++ libraries. Further, it determines whether or not to run weather forecasts and performs actual weather forecasts based on the trigger by forecast trigger service.
 
 # Task Breakdown
 
@@ -56,10 +56,28 @@ Following lists specific tasks related to each microservice.
 * Decide on the database used and finalize database design.
 * Come up with APIs to be used to expose data available in the database.
 
+### Functionalities:
+* Exposes API to query user details and log details.
+* Exposes API to log user activity.
+* API exposed can be consumed via HTTP Rest
+* Integrated with Postgres as backend database.
+
+### Design diagram
+![Registry Diagram](https://github.com/airavata-courses/CloudElves/blob/Develop-docs/docs/registry-design.jpg)
+
 ## API Gateway (Madhavan Kalkunte Ramachandra)
 * Understand how API gateways work and their functionalities.
 * Figure out what are the available options and decide which suits our use case.
 * How to configure and deploy it in a containerized fashion
+
+### Functionalities:
+* Exposes API to consume downstream services like forecaster, ingestor
+* Logs user activity using registry microservices
+* API exposed can be consumed via HTTP Rest
+* Integrated with Google OAuth to validate user tokens.
+
+### Design diagram
+![Registry Diagram](https://github.com/airavata-courses/CloudElves/blob/Develop-docs/docs/gateway-design.jpg)
 
 ## Data Ingestor (Ayush Sanghavi)	
 * Figure out the URL formation to access weather data given user input and validate the formed URL.
