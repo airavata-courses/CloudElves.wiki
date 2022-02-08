@@ -493,7 +493,7 @@ Then, run the following command to build a runnable jar and docker container fro
 
 **Note: Following commands needs to be executed from the root directory of project (same level as pom.xml)**
 ```
-mvn clean package
+mvn clean package -Dmaven.test.skip 
 ```
 
 this will create a runnable jar in the target/ folder
