@@ -560,7 +560,7 @@ To set up the gateway first clone the [CloudElves](https://github.com/airavata-c
 
 ```
 git clone https://github.com/airavata-courses/CloudElves.git
-cd CloudElves/gateway
+cd CloudElves
 git checkout Homework1-release-gateway
 ```
 
