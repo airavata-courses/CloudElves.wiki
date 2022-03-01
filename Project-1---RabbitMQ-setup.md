@@ -10,7 +10,7 @@ Have the following contents as part of rmq-docker-compose.yml
 version: "3.8"
 services:
     rabbitmq3:
-        container_name: "rmq-forecast"
+        container_name: "elves-rmq"
         image: rabbitmq:3.8-management-alpine
         environment:
             - RABBITMQ_DEFAULT_USER=elves
