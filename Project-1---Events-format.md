@@ -66,6 +66,31 @@ The event might be framed as below:
         "endTime" : 157247389
     }
 }
+
+# Registry Microservice - Events
+
+## Add Application log request:
+
+```
+{
+  "specversion" : "1.0",
+  "type" : "com.example.someevent",
+  "source" : "/mycontext",
+  "subject": "sample",
+  "id" : "C234-1234-1234",
+  "time" : "2018-04-05T17:31:00Z",
+  "datacontenttype" : "application/json",
+  "data" : {
+    "userId" : "Madhavan",
+    "serviceId" : "ingestor",
+    "action" : "getdata",
+    "timestamp": "1646199394",
+    "comments": "successfully fetched",
+    "status": 0
+  }
+}
+```
+
 ```
 ****
 # References
