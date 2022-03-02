@@ -66,10 +66,10 @@ The event might be framed as below:
         "endTime" : 157247389
     }
 }
+```
+## Registry Microservice - Events
 
-# Registry Microservice - Events
-
-## Add Application log request:
+### Add Application log request:
 
 ```
 {
@@ -89,8 +89,6 @@ The event might be framed as below:
     "status": 0
   }
 }
-```
-
 ```
 ****
 # References
