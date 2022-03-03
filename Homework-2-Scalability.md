@@ -13,7 +13,7 @@ jmeter -g log file -o Path to output folder
 
 creating reports - https://jmeter.apache.org/usermanual/generating-dashboard.html
 
-## Creating kubernetes clusters
+# Creating kubernetes clusters
 
 --> Downloaded minikube and made use of the browser UI
 
