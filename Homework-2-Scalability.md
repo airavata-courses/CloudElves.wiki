@@ -24,7 +24,7 @@ https://itnext.io/basic-postgres-database-in-kubernetes-23c7834d91ef
 
 3) helm - to install helm [check here](https://helm.sh/docs/intro/install/)
 
-## deployment
+## Deployment
 
 Once you have the above dependencies installed correctly we can set up **Elves Forecast** with following steps
 
@@ -33,6 +33,7 @@ Once you have the above dependencies installed correctly we can set up **Elves F
 git clone https://github.com/airavata-courses/CloudElves.git
 cd CloudElves
 git checkout deployments
+cd deployments
 ```
 2) run the deployments script (make sure you are running the command from within CloudElves repo directory where all config files exist)
 ```
