@@ -45,7 +45,21 @@ kubectl get all -n elves
 ```
 ![successful deployment](https://github.com/airavata-courses/CloudElves/blob/deployments/images/all-microservices-deployed.png)
 
-_Note: The above deployment will install postgres database, rabbitmq and all the microservices part of **elves forecast** within kubernetes cluster. It will also create a namespace called 'elves' in which all the deployments take place. cleanup script ensures all the created resources are deleted promptly_
+_Note: The above deployment will install Postgres database, rabbitmq, and all the microservices part of **elves forecast** within the Kubernetes cluster. It will also create a namespace called 'elves' in which all the deployments take place. the cleanup script ensures all the created resources are deleted promptly_
+
+# Benchmarking microservices
+
+If we consider our architecture, there are 4 microservices apart from UI components - gateway, registry, ingestor, and forecast. Of these services registry and ingestor are process-intensive. Whereas registry logs every user activity (write-intensive) and serves application logging for presenting user history (read-intensive), the ingestor is responsible for downloading data from NexRad servers, plotting, and serving the plots to the front end. While the gateway is an important core component, it handles the authentication and only orchestrates the calls between UI and backend services, and the forecast service response is mocked. Hence, the performance of our system mainly depends on how well the registry and ingestor microservices are performing.
+
+In order to benchmark these services, we carry out the load test with the following settings:
+1) Keeping the memory configuration constant and varying the load (i.e number of users and hence transactions per minute)
+2) Keeping the load constant and running it on different memory configurations (1 GB, 2 GB, and 4 GB)
+
+Once we benchmark these services, we can arrive at a good estimate of how many user interactions we can handle concurrently. This can then be used to perform a comprehensive load test on a fully connected system (including all microservices).
+
+## Benchmarking results of registry microservice
+
+
 # Test cases:
 
 1) 10 users requesting data.
