@@ -9,11 +9,6 @@ before running the below command, create an empty output folder
 
 jmeter -g log file -o Path to output folder
 
-# References
-
-creating reports - https://jmeter.apache.org/usermanual/generating-dashboard.html
-https://itnext.io/basic-postgres-database-in-kubernetes-23c7834d91ef
-
 # Kubernetes deployment
 
 ## Pre requisites
@@ -65,3 +60,14 @@ a) When the entire application is running, each container has a restricted memor
 b) At some point in time, sometimes the requests have restrictions itself, the SDK that we are using (NexradAWS), may not allow so many concurrent multiple requests. This could also be a possibility of the downloads failing itself rather than the container memory issue.
 
 Our plan is to solve this problem by using a queueing service, where all the requests are streamlined and processed one after the other. For the container memory, there is a possibility where we can delete the old data that has not been looked up for a while.
+
+# Architectural changes
+
+Modified high level architectural diagram is as follows:
+![successful deployment](https://github.com/airavata-courses/CloudElves/blob/deployments/images/new_arch.jpg)
+
+# References
+
+creating reports - https://jmeter.apache.org/usermanual/generating-dashboard.html
+https://itnext.io/basic-postgres-database-in-kubernetes-23c7834d91ef
+
