@@ -12,19 +12,44 @@ jmeter -g log file -o Path to output folder
 # References
 
 creating reports - https://jmeter.apache.org/usermanual/generating-dashboard.html
+https://itnext.io/basic-postgres-database-in-kubernetes-23c7834d91ef
 
-# Creating kubernetes clusters
+# Kubernetes deployment
 
---> Downloaded minikube and made use of the browser UI
+## Pre requisites
 
---> To create a .yml file for each of the service, we need the docker image's URL.
+1) Minikube or kubenetes cluster - To install minikube [check here](https://minikube.sigs.k8s.io/docs/start/)
 
---> Generate the docker image URL by pushing the container's image to docker hub.
+2) kubectl - to install kubectl [check here](https://kubernetes.io/docs/tasks/tools/)
 
---> Made the repository public, added a tag for each of the docker image for easy access.
+3) helm - to install helm [check here](https://helm.sh/docs/intro/install/)
 
---> Created a kubernetes resource workload for each service, added the service name, the docker image URL (generated from docker hub), the number of pods, and then generated .yml file.
+## deployment
 
+Once you have the above dependencies installed correctly we can set up **Elves Forecast** with following steps
+
+1) clone CloudElves repository and checkout deployments branch
+```
+git clone https://github.com/airavata-courses/CloudElves.git
+cd CloudElves
+git checkout deployments
+```
+2) run the deployments script (make sure you are running the command from within CloudElves repo directory where all config files exist)
+```
+sh deployments.sh
+```
+3) If you want to delete all the deployments, you can do so by running the cleanup script
+```
+sh cleanup.sh
+```
+
+It may take few minutes for all the services to come up. We can check the status by using below command:
+```
+kubectl get all -n elves
+```
+![successful deployment](https://github.com/airavata-courses/CloudElves/blob/deployments/images/all-microservices-deployed.png)
+
+_Note: The above deployment will install postgres database, rabbitmq and all the microservices part of **elves forecast** within kubernetes cluster. It will also create a namespace called 'elves' in which all the deployments take place. cleanup script ensures all the created resources are deleted promptly_
 # Test cases:
 
 1) 10 users requesting data.
