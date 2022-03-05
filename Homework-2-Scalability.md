@@ -59,6 +59,20 @@ Once we benchmark these services, we can arrive at a good estimate of how many u
 
 ## Benchmarking results of registry microservice
 
+The registry provides the following APIs:
+1. getAllUsers - returns all the registered users. This is the least frequently called API, majorly from an administrative point.
+2. getAppLog - returns all the logs for a given user. This is the second most used and called whenever the user wants to review his activity in the history tab of the UI.
+3. getUser - returns user details for a given user. Called once after login to get user details.
+4. addAppLog - logs a user activity into the database. This is the most frequently called. Every user request might result in 1 or more activity logging. For example, if a user requests a plot the gateway logs the request first, and then the ingestor logs another time once the request is completed.
+
+### Load pattern
+
+The load test is used based on the relative usage of each API. We maintain proportionality between the API calls as addAppLog:getAppLog:getUser:getAllUsers = 10:5:2:1
+
+### Test setting:
+
+At the start of each test, the services are restarted and the database is cleared.
+
 
 # Test cases:
 
