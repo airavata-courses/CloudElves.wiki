@@ -73,6 +73,41 @@ The load test is used based on the relative usage of each API. We maintain propo
 
 At the start of each test, the services are restarted and the database is cleared.
 
+case 1: 
+
+AppLog: 1000 tpm,  getAppLog: 500 tpm, getUser: 200 tpm, getAllUser: 100 tpm
+
+All the requests were processed successfully and constant throughput was observed throughout the entirety of the test.
+Throughput graph:
+![throughput-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-1/throughput-1gb-bm-1.png)
+
+Memory:
+![memory-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-1/memory-1gb-bm-1.png)
+
+case 2: 
+
+AppLog: 4000 tpm,  getAppLog: 2000 tpm, getUser: 800 tpm, getAllUser: 400 tpm
+
+All the requests were processed successfully and constant throughput was observed throughout the entirety of the test.
+
+Throughput graph:
+![throughput-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-2/throughput-1gb-bm-2.png)
+
+Memory:
+![memory-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-1/memory-1gb-bm-1.png)
+
+
+case 3: 
+
+AppLog: 16000 tpm,  getAppLog: 8000 tpm, getUser: 3600 tpm, getAllUser: 1600 tpm
+
+We can observe that as the load test progresses, the throughput decreases. This can be attributed to the increased memory usage that we can observe in the memory graph. As the number of logs per user increases, the fetching of logs for the user becomes both computer and memory intensive. Hence we can see increased memory usage as the load test progresses and as the memory usage increase, garbage collection also increases which further adds to the response time.
+
+Throughput graph:
+![throughput-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-3/throughput-1gb-bm-3.png)
+
+Memory:
+![memory-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-3/memory-1gb-bm-3.png)
 
 # Test cases:
 
@@ -83,7 +118,7 @@ At the start of each test, the services are restarted and the database is cleare
 Requests fail after certain downloads and a couple of plots.
 There could be a possibility of reasons - 
 
-a) When the entire application is running, each container has a restricted memory size. While giving multiple requests, it is possible that the when the files are being downloaded, the container memory is filled up quickly. As soon as the container memory is full, the container crashes, since it cannot hold more downloaded data. This causes some requests to fail.
+a) When the entire application is running, each container has a restricted memory size. While giving multiple requests, it is possible that when the files are being downloaded, the container memory is filled up quickly. As soon as the container memory is full, the container crashes, since it cannot hold more downloaded data. This causes some requests to fail.
 
 b) At some point in time, sometimes the requests have restrictions itself, the SDK that we are using (NexradAWS), may not allow so many concurrent multiple requests. This could also be a possibility of the downloads failing itself rather than the container memory issue.
 
