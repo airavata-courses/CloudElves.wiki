@@ -221,15 +221,15 @@ Following metrics were used to analyze the performance of the system:
 Observations: No container crash was observed
 
 #### Queue status
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-ingestor-input.png](60tpm-ingestor-input)
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-applog-input.png](60tpm-registry-applog-input)
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-ingestor-input.png](60tpm-registry-ingestor-input)
+![60tpm-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-ingestor-input.png)
+![60tpm-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-applog-input.png)
+![60tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-ingestor-input.png)
 
 Observations: No pile up observed in any queues. All the requests were handled by the system promptyl without any issues
 
 #### Validity
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-db-snapshot.png](60tpm-db-snapshot)
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-jmeter-report.png](60tpm-jmeter-report)
+![60tpm-db-snapshot](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-db-snapshot.png)
+![60tpm-jmeter-report](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-jmeter-report.png)
 
 Observations: we can see that jmeter generated 308 requests and all 308 requests were logged in database.
 
@@ -242,9 +242,9 @@ Observations: we can see that jmeter generated 308 requests and all 308 requests
 Observations: No crashes were observed
 
 #### Queue status
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120tpm-ingestor-input.png](120tpm-ingestor-input)
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120tpm-registry-applog.png](120tpm-registry-applog-input)
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120-tpm-registry-ingestor-input.png](120tpm-registry-ingestor-input)
+![120tpm-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120tpm-ingestor-input.png)
+![120tpm-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120tpm-registry-applog.png)
+![120tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120-tpm-registry-ingestor-input.png)
 
 Observations: No pile up was observed
 
@@ -260,9 +260,9 @@ Observations: No requests were lost. All were processed
 Observations: Ingestor container crashed twice during the load test
 
 #### Queue status
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-ingestor-input.png](240tpm-ingestor-input)
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-applog-input.png](240tpm-registry-applog-input)
-[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor.png](240tpm-registry-ingestor-input)
+![120tpm-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-ingestor-input.png)
+![240tpm-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-applog-input.png)
+![240tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor.png)
 
 Observations: 
 > 300-400 message Pile up was observed in ingestor input queue corresponding to the container crash. Once the containers were up, they were quickly processed.
@@ -272,6 +272,8 @@ Observations:
 #### Validity
 
 Observations: No requests were lost. All were processed
+
+
 
 
 
