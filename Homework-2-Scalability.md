@@ -191,8 +191,89 @@ Our plan is to solve this problem by using a queueing service, where all the req
 
 # Architectural changes
 
-Modified high level architectural diagram is as follows:<br>
+Modified high level architectural diagram is as follows:
 ![successful deployment](https://github.com/airavata-courses/CloudElves/blob/deployments/images/new_arch.jpg)
+
+
+# Load Test on modified Architecture
+
+Following test cases were executed:
+1. **Single instance of all microservices**
+> **getData, getStatus**: 60 TPM, **getHistory**: 60 TPM and **getAllHistory**: 20 TPM
+> **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
+> **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
+2. **Multiple instances of all microservice - 3 and 5 instances**
+> **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
+3. **Fault tolerance with with 3 instances**
+> **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
+
+In each of the above tests, all the services were freshly deployed including database and rabbitmq.
+Following metrics were used to analyze the performance of the system:
+1. Container crashes
+2. Piling up of messages on input queues
+3. Input output validation
+
+### **Case 1a: Single instance of all microservices**: **getData, getStatus**: 60 TPM, **getHistory**: 60 TPM and **getAllHistory**: 20 TPM
+
+
+#### Container crashes
+
+Observations: No container crash was observed
+
+#### Queue status
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-ingestor-input.png](60tpm-ingestor-input)
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-applog-input.png](60tpm-registry-applog-input)
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-ingestor-input.png](60tpm-registry-ingestor-input)
+
+Observations: No pile up observed in any queues. All the requests were handled by the system promptyl without any issues
+
+#### Validity
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-db-snapshot.png](60tpm-db-snapshot)
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-jmeter-report.png](60tpm-jmeter-report)
+
+Observations: we can see that jmeter generated 308 requests and all 308 requests were logged in database.
+
+
+### **Case 1b: Single instance of all microservices**: **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
+
+
+#### Container crashes
+
+Observations: No crashes were observed
+
+#### Queue status
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120tpm-ingestor-input.png](120tpm-ingestor-input)
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120tpm-registry-applog.png](120tpm-registry-applog-input)
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120-tpm-registry-ingestor-input.png](120tpm-registry-ingestor-input)
+
+Observations: No pile up was observed
+
+#### Validity
+
+Observations: No requests were lost. All were processed
+
+### **Case 1c: Single instance of all microservices**: **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
+
+
+#### Container crashes
+
+Observations: Ingestor container crashed twice during the load test
+
+#### Queue status
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-ingestor-input.png](240tpm-ingestor-input)
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-applog-input.png](240tpm-registry-applog-input)
+[https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor.png](240tpm-registry-ingestor-input)
+
+Observations: 
+> 300-400 message Pile up was observed in ingestor input queue corresponding to the container crash. Once the containers were up, they were quickly processed.
+> ~100 message pile up was observed throughout the span of the test.
+
+
+#### Validity
+
+Observations: No requests were lost. All were processed
+
+
 
 # References
 
