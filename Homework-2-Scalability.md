@@ -199,13 +199,13 @@ Modified high level architectural diagram is as follows:
 
 Following test cases were executed:
 1. **Single instance of all microservices**
-> **getData, getStatus**: 60 TPM, **getHistory**: 60 TPM and **getAllHistory**: 20 TPM
-> **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
-> **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
+ a) **getData, getStatus**: 60 TPM, **getHistory**: 60 TPM and **getAllHistory**: 20 TPM
+ b) **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
+ c) **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
 2. **Multiple instances of all microservice - 3 and 5 instances**
-> **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
+ a) **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
 3. **Fault tolerance with with 3 instances**
-> **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
+ a) **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
 
 In each of the above tests, all the services were freshly deployed including database and rabbitmq.
 Following metrics were used to analyze the performance of the system:
@@ -265,16 +265,51 @@ Observations: Ingestor container crashed twice during the load test
 ![240tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor.png)
 
 Observations: 
-> 300-400 message Pile up was observed in ingestor input queue corresponding to the container crash. Once the containers were up, they were quickly processed.
+> 300-400 message Pileup was observed in ingestor input queue corresponding to the container crash. Once the containers were up, they were quickly processed.
 > ~100 message pile up was observed throughout the span of the test.
-
 
 #### Validity
 
 Observations: No requests were lost. All were processed
 
+#### Conclusions:
+The system was able to handle loads up to 300TPM combined without any issues. When the load was increased beyond that, the ingestor microservice frequently crashed and as a result, we could observe pileup on the ingestor input queue. In the 3rd test, we could even observe pileup in registry.ingestor queue constantly. However, no container crash was observed.
 
+## Case 2a: 3 instances of all microservices with **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
 
+#### Container crashes
+
+Observations: No container crashes observed the load test
+
+#### Queue status
+![240tpm-3dep-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-3dep-ingestor-input.png)
+![240tpm-3dep-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry%20-applog.png)
+![240tpm-3dep-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-3dep-registry-ingestor.png)
+
+Observations: 
+1. pile up of up to 25-30 messages on average was observed on both ingestor and registry.ingestor input queue
+
+#### Validity
+
+Observations: No requests were lost. All were processed
+
+## Case 2a: 3 instances of all microservices with **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
+
+#### Container crashes
+
+Observations: No container crashes observed the load test
+
+#### Queue status
+![240tpm-5dep-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-ingestor-input.png)
+![240tpm-5dep-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-applog.png)
+![240tpm-5dep-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor.png)
+
+Observations: 
+1. pile up of up to 3k messages on average was observed on both registry.applog queue
+
+#### Validity
+
+Observations: No requests were lost. All were processed
 
 
 # References
