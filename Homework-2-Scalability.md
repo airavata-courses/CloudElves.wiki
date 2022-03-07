@@ -128,12 +128,10 @@ This service provides the following APIs:
 1. As it is clearly observed from the Threads vs Response Time charts that for 2GB of memory allocation the response time increases rapidly due to the inability of the application to store and process large data file simultaneously.
 2. The ingestor container application stops responding completely when it runs out of memory and all the following requests start failing.
 
-Tvt_10_2 and tvt_20_2
-jmeter_ss
-
-The pie charts below show the success and failure percentages.
-pc1 and pc2
-
+![tvt_10_2](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/tvt_10_2.png)
+<br>
+![tvt_20_2](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/tvt_20_2.png)
+<br>
 **Test case 2:**
 * Memory allocation: 4GB
 * User requests: a) 10, b) 20 and c) 60 with a ramp-up period of 40 seconds.
@@ -142,9 +140,12 @@ pc1 and pc2
 2. This is since the application can process twice as many requests as before which reduces to a number of time-outs.
 3. Although the application works fine with fewer requests, it still fails to handle a large number of concurrent requests, and container crashes.
 
-jmeter_ss
+![Jmeter-Tree-4](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/tree_60_4.png)
 
-The pie charts below show the success and failure percentages which significantly improved from the previous test.
+The pie charts below show the success and failure percentages which significantly improved from the previous test.<br>
+![Pie-Chart-4.1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_10_4.png)
+![Pie-Chart-4.2](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_20_4.png)
+![Pie-Chart-4.6](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_60_4.png)
 
 
 **Test case 3:**
@@ -154,8 +155,11 @@ The pie charts below show the success and failure percentages which significantl
 1. The overall throughput improves as more requests are processed simultaneously, but for a large-scale deployment the memory allocations put a hindrance on the performance of the application.
 2. The rate of failure further decreases but is not completely dependent on memory space.
 
-pie charts;
-
+![Jmeter-Tree-6](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/tree_60_6.png)
+<br><br>
+![Pie-Chart-6.1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_10_6.png)
+![Pie-Chart-6.2](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_20_6.png)
+![Pie-Chart-6.3](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_60_6.png)
 
 **Conclusion:**
 1. From the results observed above one can see that the rate of success of requests completely depends on the memory allocated to the application.
@@ -163,13 +167,6 @@ pie charts;
 2. It means that there is no mechanism for throttling the requests according to the memory available.
 <br>This calls for an introduction of a queueing service that would help limit the number of user requests to the application without them failing on the producer end.
 3. Another approach can be creating replicas of the application and distributing requests among them.
-
-
-
-
-
-
-
 
 
 # Test cases:
@@ -189,7 +186,7 @@ Our plan is to solve this problem by using a queueing service, where all the req
 
 # Architectural changes
 
-Modified high level architectural diagram is as follows:
+Modified high level architectural diagram is as follows:<br>
 ![successful deployment](https://github.com/airavata-courses/CloudElves/blob/deployments/images/new_arch.jpg)
 
 # References
