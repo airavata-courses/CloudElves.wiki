@@ -219,13 +219,21 @@ Modified high-level architectural diagram is as follows:
 
 Following test cases were executed:
 1. **Single instance of all microservices**
+
  a) **getData, getStatus**: 60 TPM, **getHistory**: 60 TPM and **getAllHistory**: 20 TPM
+
  b) **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
+
  c) **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
+
 2. **Multiple instances of all microservice - 3 and 5 instances**
+
  a) **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
+
 3. **Fault tolerance with with 3 instances**
+
  a) **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
+
 
 In each of the above tests, all the services were freshly deployed including database and rabbitmq.
 Following metrics were used to analyze the performance of the system:
@@ -295,7 +303,7 @@ Observations: No requests were lost. All were processed
 #### Conclusions:
 The system was able to handle loads up to 300TPM combined without any issues. When the load was increased beyond that, the ingestor microservice frequently crashed and as a result, we could observe pileup on the ingestor input queue. In the 3rd test, we could even observe pileup in registry.ingestor queue constantly. However, no container crash was observed.
 
-## Case 2a: 3 instances of all microservices with **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
+## Case 2a: 3 instances of all microservices with **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
 
 #### Container crashes
 
