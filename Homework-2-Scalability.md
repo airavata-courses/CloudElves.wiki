@@ -32,7 +32,7 @@ It may take few minutes for all the services to come up. We can check the status
 ```
 kubectl get all -n elves
 ```
-![successful deployment](https://github.com/airavata-courses/CloudElves/blob/deployments/images/all-microservices-deployed.png)
+![successful deployment](https://github.com/airavata-courses/CloudElves/blob/deployments/images/deployed.png)
 
 _Note: The above deployment will install Postgres database, rabbitmq, and all the microservices part of **elves forecast** within the Kubernetes cluster. It will also create a namespace called 'elves' in which all the deployments take place. the cleanup script ensures all the created resources are deleted promptly_
 
