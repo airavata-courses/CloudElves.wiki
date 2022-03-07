@@ -141,8 +141,8 @@ This service provides the following APIs:
 3. Although the application works fine with fewer requests, it still fails to handle a large number of concurrent requests, and container crashes.
 
 ![Jmeter-Tree-4](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/tree_60_4.png)
-
-The pie charts below show the success and failure percentages which significantly improved from the previous test.<br>
+<br><br>
+The pie charts below show the success and failure percentages which significantly improved from the previous test for 10, 20, and 60 threads respectively.<br><br>
 ![Pie-Chart-4.1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_10_4.png)
 ![Pie-Chart-4.2](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_20_4.png)
 ![Pie-Chart-4.6](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_60_4.png)
@@ -157,10 +157,15 @@ The pie charts below show the success and failure percentages which significantl
 
 ![Jmeter-Tree-6](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/tree_60_6.png)
 <br><br>
+The piecharts below show the success and failure rates for 10, 20 and 60 threads respectively.
+<br><br>
 ![Pie-Chart-6.1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_10_6.png)
 ![Pie-Chart-6.2](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_20_6.png)
 ![Pie-Chart-6.3](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/pc_60_6.png)
-
+<br><br>
+Overall comparison of error rates:<br><br>
+![compare_table](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/ingestor/comparsion.png)
+<br><br>
 **Conclusion:**
 1. From the results observed above one can see that the rate of success of requests completely depends on the memory allocated to the application.
 <br> That the memory needs to be scaled up every time the number of requests increases.
