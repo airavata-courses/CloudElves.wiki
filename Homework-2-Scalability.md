@@ -189,9 +189,29 @@ b) At some point in time, sometimes the requests have restrictions itself, the S
 
 Our plan is to solve this problem by using a queueing service, where all the requests are streamlined and processed one after the other. For the container memory, there is a possibility where we can delete the old data that has not been looked up for a while.
 
+## Issues identified in old system:
+
+### Ingestor:
+1. The data from nexrad was download to an in memory temporary location. When the number of requests increased, the memory usage increased and eventually resulted in container crashes.
+2. HTTP Based interface provided less control over request throttling. Specially with getData API being process and space intensive resulted in many performance issues such as high latency and hence the system was prone to network issues. The user experience was also hampered as minor network glitches would disrupt the API call and new request had to be made.
+3. The plots created were also being stored in an in memory location, hence being volatile and also memory consuming.
+
+### Registry
+1. logging user activity through HTTP calls negatively impacts user experience as they execute in the main functional flow and add to latency and errors in main functionality. 
+2. getLogs returned all logs of a given user. This may grow to bigger proportions over time for a user and result in serious performance issues. We observed that after a limit, this causes high memory consumption in JVM and results in frequent GCs that further affect the performance of other functionalities offered by the microservice.
+
 # Architectural changes
 
-Modified high level architectural diagram is as follows:
+To address the issues found in the load test, we have made the following changes
+1. The logging of user activity was modified from API call to MQ based logging. This makes the process asynchronous and hence takes the logging activity out of main functional flow.
+2. Registry's getLogs API was modified to provide only top 20 logs of user. However, if user wants to see all history, it can be specifically fetched by adding appropriate parameters to getLogs API. This reduces the amount of read being performed on database.
+3. Ingestor now downloads the data onto a secondary volume and cleans up after the request is completed. This reduces the memory consumption and hence also avoids container crashes.
+4. Gateway to ingestor communication was changed from HTTP to MQ. This makes the process asynchronous and can aid in providing better user experience.
+5. Ingestor updates the result (plot) in the database. Thereby persisting results.
+6. Using MQ between Gateway-registry, Gateway-Ingestor makes the system more fault tolerant.
+
+Modified high-level architectural diagram is as follows:
+
 ![successful deployment](https://github.com/airavata-courses/CloudElves/blob/deployments/images/new_arch.jpg)
 
 
@@ -225,7 +245,7 @@ Observations: No container crash was observed
 ![60tpm-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-applog-input.png)
 ![60tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-ingestor-input.png)
 
-Observations: No pile up observed in any queues. All the requests were handled by the system promptyl without any issues
+Observations: No pileup was observed in any queues. All the requests were handled by the system promptly without any issues
 
 #### Validity
 ![60tpm-db-snapshot](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-db-snapshot.png)
@@ -246,7 +266,7 @@ Observations: No crashes were observed
 ![120tpm-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120tpm-registry-applog.png)
 ![120tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120-tpm-registry-ingestor-input.png)
 
-Observations: No pile up was observed
+Observations: No pile-up was observed
 
 #### Validity
 
@@ -262,11 +282,11 @@ Observations: Ingestor container crashed twice during the load test
 #### Queue status
 ![120tpm-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-ingestor-input.png)
 ![240tpm-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-applog-input.png)
-![240tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor.png)
+![240tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor-input.png)
 
 Observations: 
 > 300-400 message Pileup was observed in ingestor input queue corresponding to the container crash. Once the containers were up, they were quickly processed.
-> ~100 message pile up was observed throughout the span of the test.
+> ~100 message pile-up was observed throughout the span of the test.
 
 #### Validity
 
@@ -284,7 +304,6 @@ Observations: No container crashes observed the load test
 #### Queue status
 ![240tpm-3dep-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-3dep-ingestor-input.png)
 ![240tpm-3dep-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry%20-applog.png)
-![240tpm-3dep-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-3dep-registry-ingestor.png)
 
 Observations: 
 1. pile up of up to 25-30 messages on average was observed on both ingestor and registry.ingestor input queue
@@ -293,23 +312,54 @@ Observations:
 
 Observations: No requests were lost. All were processed
 
-## Case 2a: 3 instances of all microservices with **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
+## Case 2b: 5 instances of all microservices with **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
 
 #### Container crashes
 
 Observations: No container crashes observed the load test
 
 #### Queue status
-![240tpm-5dep-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-ingestor-input.png)
-![240tpm-5dep-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-applog.png)
+![240tpm-5dep-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-5dep-ingestor-input.png)
+![240tpm-5dep-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry%20-applog.png)
 ![240tpm-5dep-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor.png)
 
 Observations: 
-1. pile up of up to 3k messages on average was observed on both registry.applog queue
+1. pile-up of up to 3k messages on average was observed on registry.applog queue
+2. ~100-150 messages pile up was observed on registry.ingestor queue.
+3. No pile-up was observed on the ingestor input queue.
 
 #### Validity
 
 Observations: No requests were lost. All were processed
+
+
+#### Conclusions:
+
+With 3 instances, the system fairly handled the load of up to  600 TPM. Whereas, with 5 instances system was completely able to handle the load. However, this load test exposed another issue with respect to the scaling of registry microservice. When ingestor processing speed increases, we observe registry slows down. This is potentially because of persisting of plots in the database, which is a heavier operation compared to normal logging. Hence, we observe a considerable pile up in registry queues in both these tests. Once ingestor is done processing requests, we can see the applog queue being emptied very quickly.
+
+## Case 3 - fault tolerance: 3 instances 120 TPM
+
+In the middle of tests, ingestor and registry services are scaled down and scaled up. As a result their processing capabilities are reduced and the intention of the test is to observe how the system handles such drop in processing capabilities.
+
+### Queue status:
+![ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/fault-tolerance-ingestor-input.png)
+![applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/fault-tolerance-registry-applog.png)
+![registry-ingestor](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/fault-tolerance-registry-ingestor.png)
+
+### Jmeter result:
+![jmeter-result](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/fault-tolerance-jmeter.png)
+
+Observations:
+
+1. We can see that corresponding to the scale down of services the service's corresponding input queues have pile ups. However, once the services are scaled up back, all the messages are quickly processed and system returns back to its normal processing.
+2. When all the instances are brought down, we can observe in the Jmeter result that the HTTP requests have failed. Specifically, log fetching are implemented as HTTP calls and we can see failures in those requests.
+
+# Load test conclusions
+
+Load test on new architecture indicated that many of the issues identified in previous architecture have been addressed. However, certain new issues have been introduced. Following are a few we identified:
+* Persisting plots in the database proves to be a sub-optimal solution as it greatly impacts the overall performance. It may be worthwhile to explore systems such as S3 to persist results than database
+* Container crash on ingestor during high load suggests resource leaks such as high I/O or mismanaged file descriptors etc.
+
 
 
 # References
