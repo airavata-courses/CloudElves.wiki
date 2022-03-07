@@ -109,6 +109,66 @@ Throughput graph:
 Memory:
 ![memory-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-3/memory-1gb-bm-3.png)
 
+
+
+## Benchmarking results of ingestor microservice
+This service provides the following APIs:
+1. /getdata - returns a URL for the image of the plot. This endpoint is called once every time a user requests weather data.
+2. /getimage - returns the location of the filename. This is executed after /getdata returns the URL for the image which in case of failure would respond with a file not found message.
+
+* The load testing pattern for ingestor service would be a simple ratio 1:1 between getdata:getimage.
+* For all the tests performed the services are restarted and memory is cleared for accuracy of results.
+* Since the ingestor service performs heavy and crucial tasks of downloading data from nexrad and creating plots of the data received the test cases need to be generated for a variety of users requests and memory allocations for benchmarking its performance under different types of loads.
+* The following test cases are taken into consideration with their results:
+**Test case 1:**
+* Memory allocation: 2GB
+* User requests: a) 10 and b) 20 with a ramp-up period of 40 seconds.
+* Observations:
+1. As it is clearly observed from the Threads vs Response Time charts that for 2GB of memory allocation the response time increases rapidly due to the inability of the application to store and process large data file simultaneously.
+2. The ingestor container application stops responding completely when it runs out of memory and all the following requests start failing.
+
+Tvt_10_2 and tvt_20_2
+jmeter_ss
+
+The pie charts below show the success and failure percentages.
+pc1 and pc2
+
+**Test case 2:**
+* Memory allocation: 4GB
+* User requests: a) 10, b) 20 and c) 60 with a ramp-up period of 40 seconds.
+* Observations:
+1. It can be observed that the throughput improves with the increase in memory allocation.
+2. This is since the application can process twice as many requests as before which reduces to a number of time-outs.
+3. Although the application works fine with fewer requests, it still fails to handle a large number of concurrent requests, and container crashes.
+
+jmeter_ss
+
+The pie charts below show the success and failure percentages which significantly improved from the previous test.
+
+
+**Test case 3:**
+* Memory allocation: 6GB
+* User requests: a) 10, b) 20 and c) 60 with a ramp-up period of 40 seconds.
+* Observations:
+1. The overall throughput improves as more requests are processed simultaneously, but for a large-scale deployment the memory allocations put a hindrance on the performance of the application.
+2. The rate of failure further decreases but is not completely dependent on memory space.
+
+pie charts;
+
+
+**Conclusion:**
+1. From the results observed above one can see that the rate of success of requests completely depends on the memory allocated to the application. That the memory needs to be scaled up every time the number of requests increases.
+2. It means that there is no mechanism for throttling the requests according to the memory available. This calls for an introduction of a queueing service that would help limit the number of user requests to the application without them failing on the producer end.
+3. Another approach can be creating replicas of the application and distributing requests among them.
+
+
+
+
+
+
+
+
+
 # Test cases:
 
 1) 10 users requesting data.
