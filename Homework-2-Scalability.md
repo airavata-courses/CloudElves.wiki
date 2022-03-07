@@ -62,7 +62,7 @@ The load test is used based on the relative usage of each API. We maintain propo
 
 At the start of each test, the services are restarted and the database is cleared.
 
-case 1: 
+**case 1:**
 
 AppLog: 1000 tpm,  getAppLog: 500 tpm, getUser: 200 tpm, getAllUser: 100 tpm
 
@@ -73,7 +73,7 @@ Throughput graph:
 Memory:
 ![memory-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-1/memory-1gb-bm-1.png)
 
-case 2: 
+**case 2:** 
 
 AppLog: 4000 tpm,  getAppLog: 2000 tpm, getUser: 800 tpm, getAllUser: 400 tpm
 
@@ -86,7 +86,7 @@ Memory:
 ![memory-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-1/memory-1gb-bm-1.png)
 
 
-case 3: 
+**case 3:**
 
 AppLog: 16000 tpm,  getAppLog: 8000 tpm, getUser: 3600 tpm, getAllUser: 1600 tpm
 
