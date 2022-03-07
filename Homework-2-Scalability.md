@@ -120,6 +120,7 @@ This service provides the following APIs:
 * For all the tests performed the services are restarted and memory is cleared for accuracy of results.
 * Since the ingestor service performs heavy and crucial tasks of downloading data from nexrad and creating plots of the data received the test cases need to be generated for a variety of users requests and memory allocations for benchmarking its performance under different types of loads.
 * The following test cases are taken into consideration with their results:
+
 **Test case 1:**
 * Memory allocation: 2GB
 * User requests: a) 10 and b) 20 with a ramp-up period of 40 seconds.
@@ -157,8 +158,10 @@ pie charts;
 
 
 **Conclusion:**
-1. From the results observed above one can see that the rate of success of requests completely depends on the memory allocated to the application. That the memory needs to be scaled up every time the number of requests increases.
-2. It means that there is no mechanism for throttling the requests according to the memory available. This calls for an introduction of a queueing service that would help limit the number of user requests to the application without them failing on the producer end.
+1. From the results observed above one can see that the rate of success of requests completely depends on the memory allocated to the application.
+<br> That the memory needs to be scaled up every time the number of requests increases.
+2. It means that there is no mechanism for throttling the requests according to the memory available.
+<br>This calls for an introduction of a queueing service that would help limit the number of user requests to the application without them failing on the producer end.
 3. Another approach can be creating replicas of the application and distributing requests among them.
 
 
