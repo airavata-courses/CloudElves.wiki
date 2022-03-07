@@ -187,7 +187,7 @@ This service provides the following APIs:
 
 ![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/forecast/Screen%20Shot%202022-03-07%20at%2012.45.18%20PM.png)
 
-- The response time increases linearly as the system is flooded with a lot of incoming requests.
+- The response time increases linearly as the system is flooded with around 2000 incoming requests.
 
 ![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/forecast/Screen%20Shot%202022-03-07%20at%2012.49.45%20PM.png)
 
