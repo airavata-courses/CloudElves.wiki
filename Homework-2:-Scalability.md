@@ -163,11 +163,70 @@ Overall comparison of error rates:<br><br>
 3. Another approach can be creating replicas of the application and distributing requests among them.
 
 
-# Test cases:
+# Benchmarking results of forecast Microservice
 
-1) 10 users requesting data.
+This service provides the following APIs:
+
+1. /forecast - returns the current weather forecast with all the details such as minimum temperature, maximum temperature, pressure, humidity, weather description.
+
+**Test case 1:**
+
+- Memory allocation : 2 GB
+
+- User requests: a) 2000 with a ramp-up period of 10 seconds
+
+**Observations :**
+
+- We ran a load test on the forecast microservice where we are mimicking the weather forecast. 
+
+- We observed that there was no failure whatsoever in terms of requesting the API for generation of random data.
+
+- As a result, all the requests were well handled and no request failed.
+
+- As we can see all the requests have been handled correctly and we have also received the expected http response data (weather information)
+
+![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/forecast/Screen%20Shot%202022-03-07%20at%2012.45.18%20PM.png)
+
+- The response time increases linearly as the system is flooded with a lot of incoming requests.
+
+![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/forecast/Screen%20Shot%202022-03-07%20at%2012.49.45%20PM.png)
+
+- The following image shows the response time ranges vs the number of responses. 
+
+![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/forecast/Screen%20Shot%202022-03-07%20at%2012.52.22%20PM.png)
+
+# Running the load test on the entire old system : 
+
+**Test case 1:**
+
+- Memory allocation : 2 GB
+
+- User requests: a) 10 with a ramp-up period of 10 seconds.
+
+- The % of the requests passing and failing : 
+
+![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-old/complete-10-users/Screen%20Shot%202022-03-07%20at%2012.53.26%20PM.png)
+
+- The response time with 10 users requesting data from the S3 bucket. 
+
+![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-old/complete-10-users/Screen%20Shot%202022-03-07%20at%2012.53.26%20PM.png)
+
+- The response time vs the request time for 10 users: 
+
+![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-old/complete-10-users/Screen%20Shot%202022-03-07%20at%2012.55.54%20PM.png)
+
 
 2) 20 users requesting data.
+
+- The % of the requests passing and failing : 
+
+![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-old/complete-20-users/Screen%20Shot%202022-03-07%20at%2012.56.12%20PM.png)
+
+- The response time vs the request time for 20 users: 
+
+![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-old/complete-20-users/Screen%20Shot%202022-03-07%20at%2012.57.06%20PM.png)
+
+**Observations : **
 
 Requests fail after certain downloads and a couple of plots.
 There could be a possibility of reasons - 
