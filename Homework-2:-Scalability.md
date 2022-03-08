@@ -60,7 +60,7 @@ The load test is used based on the relative usage of each API. We maintain propo
 
 ### Test setting:
 
-At the start of each test, the services are restarted and the database is cleared.
+At the start of each test, the services are restarted and the database is cleared. JVM memory is capped at 1 GB.
 
 **case 1:**
 
@@ -90,15 +90,16 @@ Memory:
 
 AppLog: 16000 tpm,  getAppLog: 8000 tpm, getUser: 3600 tpm, getAllUser: 1600 tpm
 
-We can observe that as the load test progresses, the throughput decreases. This can be attributed to the increased memory usage that we can observe in the memory graph. As the number of logs per user increases, the fetching of logs for the user becomes both computer and memory intensive. Hence we can see increased memory usage as the load test progresses and as the memory usage increase, garbage collection also increases which further adds to the response time.
-
 Throughput graph:
 ![throughput-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-3/throughput-1gb-bm-3.png)
 
 Memory:
 ![memory-case-1](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/registry/1gb-bm-3/memory-1gb-bm-3.png)
 
+**Observation:** We can observe that as the load test progresses, the throughput decreases. This can be attributed to the increased memory usage that we can observe in the memory graph. As the number of logs per user increases, the fetching of logs for the user becomes both computer and memory intensive. Hence we can see increased memory usage as the load test progresses and as the memory usage increase, garbage collection also increases which further adds to the response time.
 
+
+**Note: Increasing the memory allocated to JVM will not address the issue but only delay it. That is, the system which is now breaking at 16000 TPM with 1 GB JVM might break at 20000-24000 TPM since there will be now more space in JVM.**
 
 ## Benchmarking results of ingestor microservice (Load test done by Navkar Shah)
 This service provides the following APIs:
