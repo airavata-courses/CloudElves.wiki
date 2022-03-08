@@ -419,10 +419,10 @@ Load test on new architecture indicated that many of the issues identified in pr
 # Github branches
 
 ## Modified architecture code implementations:
-1. Gateway: ![Check here](https://github.com/airavata-courses/CloudElves/tree/HW2/gateway)
-2. Registry: ![Check here](https://github.com/airavata-courses/CloudElves/tree/HW2/registry)
-3. UI: ![Check here](https://github.com/airavata-courses/CloudElves/tree/Develop-ui)
-4. Ingestor: ![Check here](https://github.com/airavata-courses/CloudElves/tree/hw2/ingestor)
+1. Gateway: [Check here](https://github.com/airavata-courses/CloudElves/tree/HW2/gateway)
+2. Registry: [Check here](https://github.com/airavata-courses/CloudElves/tree/HW2/registry)
+3. UI: [Check here](https://github.com/airavata-courses/CloudElves/tree/Develop-ui)
+4. Ingestor: [Check here](https://github.com/airavata-courses/CloudElves/tree/hw2/ingestor)
 
 ## Load test scripts and results:
 
