@@ -1,6 +1,6 @@
 # Kubernetes deployment
 
-## Pre requisites
+## Prerequisites
 
 1) Minikube or kubenetes cluster - To install minikube [check here](https://minikube.sigs.k8s.io/docs/start/)
 
@@ -10,7 +10,7 @@
 
 ## Deployment
 
-Once you have the above dependencies installed correctly we can set up **Elves Forecast** with following steps
+Once you have the above dependencies installed correctly we can set up **Elves Forecast** with the following steps
 
 1) clone CloudElves repository and checkout deployments branch
 ```
@@ -199,7 +199,7 @@ This service provides the following APIs:
 
 **Test case 1:**
 
-- Memory allocation : 2 GB
+- Memory allocation: 2 GB
 
 - User requests: a) 10 with a ramp-up period of 10 seconds.
 
@@ -226,7 +226,7 @@ This service provides the following APIs:
 
 ![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-old/complete-20-users/Screen%20Shot%202022-03-07%20at%2012.57.06%20PM.png)
 
-**Observations : **
+**Observations:**
 
 Requests fail after certain downloads and a couple of plots.
 There could be a possibility of reasons - 
@@ -416,7 +416,29 @@ Load test on new architecture indicated that many of the issues identified in pr
 * Persisting plots in the database proves to be a sub-optimal solution as it greatly impacts the overall performance. It may be worthwhile to explore systems such as S3 to persist results than database
 * Container crash on ingestor during high load suggests resource leaks such as high I/O or mismanaged file descriptors etc.
 
+# Github branches
 
+## Modified architecture code implementations:
+1. Gateway: ![Check here](https://github.com/airavata-courses/CloudElves/tree/HW2/gateway)
+2. Registry: ![Check here](https://github.com/airavata-courses/CloudElves/tree/HW2/registry)
+3. UI: ![Check here](https://github.com/airavata-courses/CloudElves/tree/Develop-ui)
+4. Ingestor: ![Check here](https://github.com/airavata-courses/CloudElves/tree/hw2/ingestor)
+
+## Load test scripts and results:
+
+1. https://github.com/airavata-courses/CloudElves/tree/HW2/loadtest
+
+## Deployment:
+
+1. https://github.com/airavata-courses/CloudElves/tree/deployments
+
+## Docker Images:
+
+1. Gateway: docker.io/madhavankr/elves-gateway:latest
+2. Registry: docker.io/madhavankr/elves-registry:latest
+3. Ingestor: docker.io/madhavankr/elves-ingestor:latest
+4. Forecast: docker.io/madhavankr/elves-forecast:latest
+5. UI: docker.io/navkar14/elves-ui:latest
 
 # References
 
