@@ -46,7 +46,7 @@ In order to benchmark these services, we carry out the load test with the follow
 
 Once we benchmark these services, we can arrive at a good estimate of how many user interactions we can handle concurrently. This can then be used to perform a comprehensive load test on a fully connected system (including all microservices).
 
-## Benchmarking results of registry microservice
+## Benchmarking results of registry microservice (Load test done by Madhavan Kalkunte Ramachandra)
 
 The registry provides the following APIs:
 1. getAllUsers - returns all the registered users. This is the least frequently called API, majorly from an administrative point.
@@ -100,7 +100,7 @@ Memory:
 
 
 
-## Benchmarking results of ingestor microservice
+## Benchmarking results of ingestor microservice (Load test done by Navkar Shah)
 This service provides the following APIs:
 1. /getdata - returns a URL for the image of the plot. This endpoint is called once every time a user requests weather data.
 2. /getimage - returns the location of the filename. This is executed after /getdata returns the URL for the image which in case of failure would respond with a file not found message.
@@ -163,7 +163,7 @@ Overall comparison of error rates:<br><br>
 3. Another approach can be creating replicas of the application and distributing requests among them.
 
 
-# Benchmarking results of forecast Microservice
+# Benchmarking results of forecast Microservice (Load test done by Ayush Sanghavi)
 
 This service provides the following APIs:
 
@@ -195,7 +195,7 @@ This service provides the following APIs:
 
 ![](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/forecast/Screen%20Shot%202022-03-07%20at%2012.52.22%20PM.png)
 
-# Running the load test on the entire old system : 
+# Running the load test on the entire old system : (Load test done by Ayush Sanghavi)
 
 **Test case 1:**
 
@@ -237,16 +237,21 @@ b) At some point in time, sometimes the requests have restrictions itself, the S
 
 Our plan is to solve this problem by using a queueing service, where all the requests are streamlined and processed one after the other. For the container memory, there is a possibility where we can delete the old data that has not been looked up for a while.
 
-## Issues identified in old system:
+## Issues identified in the old system: (Collective work of all team members)
 
 ### Ingestor:
-1. The data from nexrad was download to an in memory temporary location. When the number of requests increased, the memory usage increased and eventually resulted in container crashes.
-2. HTTP Based interface provided less control over request throttling. Specially with getData API being process and space intensive resulted in many performance issues such as high latency and hence the system was prone to network issues. The user experience was also hampered as minor network glitches would disrupt the API call and new request had to be made.
-3. The plots created were also being stored in an in memory location, hence being volatile and also memory consuming.
+1. The data from nexrad was downloaded to an in-memory temporary location. When the number of requests increased, the memory usage increased and eventually resulted in container crashes.
+2. HTTP Based interface provided less control over request throttling. Especially with getData API processing and space-intensive resulted in many performance issues such as high latency and hence the system was prone to network issues. The user experience was also hampered as minor network glitches would disrupt the API call and new requests had to be made.
+3. The plots created were also being stored in an in-memory location, hence being volatile and also memory-consuming.
 
 ### Registry
 1. logging user activity through HTTP calls negatively impacts user experience as they execute in the main functional flow and add to latency and errors in main functionality. 
 2. getLogs returned all logs of a given user. This may grow to bigger proportions over time for a user and result in serious performance issues. We observed that after a limit, this causes high memory consumption in JVM and results in frequent GCs that further affect the performance of other functionalities offered by the microservice.
+
+### User Experience Impact
+1. The user experience in old system, especially when being parallel accessed by multiple users is bad. This is majorly due to the instability of HTTP calls over long requests. The /data API has high response time due to the nature of the process. And any small network issue during the API might render the user hanging.
+2. Due to frequent container crashes even at low load, the users might frequently face time outs/connection refused errors, which results in a poor user experience.
+3. Having user activity logging (which is not a critical functionality) as part of critical business logic adds more failure points and even in successful completion adds to the response time of all the requests.
 
 # Architectural changes
 
@@ -263,7 +268,7 @@ Modified high-level architectural diagram is as follows:
 ![successful deployment](https://github.com/airavata-courses/CloudElves/blob/deployments/images/new_arch.jpg)
 
 
-# Load Test on modified Architecture
+# Load Test on modified Architecture (Load test done by Madhavan Kalkunte Ramachandra)
 
 Following test cases were executed:
 1. **Single instance of all microservices**
@@ -408,7 +413,13 @@ In the middle of tests, ingestor and registry services are scaled down and scale
 Observations:
 
 1. We can see that corresponding to the scale down of services the service's corresponding input queues have pile ups. However, once the services are scaled up back, all the messages are quickly processed and system returns back to its normal processing.
-2. When all the instances are brought down, we can observe in the Jmeter result that the HTTP requests have failed. Specifically, log fetching are implemented as HTTP calls and we can see failures in those requests.
+2. When all the instances are brought down, we can observe in the Jmeter result that the HTTP requests have failed. Specifically, log fetching is implemented as HTTP calls and we can see failures in those requests.
+
+### User Experience Improvements
+1. User Experience is greatly improved because the system is more stable and responsive due to the asynchronous nature of communication between gateway and ingestor.
+2. The UX is also improved by reduction in a system crash (specifically of ingestor) and even the fault tolerance introduced by the use of MQ based communication. Since, even if a container crash in middle of processing a request, the request will not be lost (as we observed in the fault tolerance test) hence the User is guaranteed to get a response albit late.
+3. Updating logs API to only retrieve the latest 20 logs impacts the UX positively in two ways - first it makes more sense to see recent activity than everything and secondly by reducing the response time of the API.
+4. Removing logging out of critical functional logic combined with MQ usage improved the response time of all the requests and made the UI more responsive. Since the turnaround time for all the UI requests are under 100 ms as compared against old architecture where /data and /logs APIs would take seconds.
 
 # Load test conclusions
 
