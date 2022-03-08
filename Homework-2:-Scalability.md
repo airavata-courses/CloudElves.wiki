@@ -299,20 +299,20 @@ Following metrics were used to analyze the performance of the system:
 
 #### Container crashes
 
-Observations: No container crash was observed
+**Observations:** No container crash was observed
 
 #### Queue status
 ![60tpm-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-ingestor-input.png)
 ![60tpm-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-applog-input.png)
 ![60tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-registry-ingestor-input.png)
 
-Observations: No pileup was observed in any queues. All the requests were handled by the system promptly without any issues
+**Observations:** No pileup was observed in any queues. All the requests were handled by the system promptly without any issues
 
 #### Validity
 ![60tpm-db-snapshot](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-db-snapshot.png)
 ![60tpm-jmeter-report](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/60tpm-jmeter-report.png)
 
-Observations: we can see that jmeter generated 308 requests and all 308 requests were logged in database.
+**Observations:** we can see that jmeter generated 308 requests and all 308 requests were logged in database.
 
 
 ### **Case 1b: Single instance of all microservices**: **getData, getStatus**: 120 TPM, **getHistory**: 120 TPM and **getAllHistory**: 40 TPM
@@ -320,38 +320,38 @@ Observations: we can see that jmeter generated 308 requests and all 308 requests
 
 #### Container crashes
 
-Observations: No crashes were observed
+**Observations:** No crashes were observed
 
 #### Queue status
 ![120tpm-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120tpm-ingestor-input.png)
 ![120tpm-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120tpm-registry-applog.png)
 ![120tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/120-tpm-registry-ingestor-input.png)
 
-Observations: No pile-up was observed
+**Observations:** No pile-up was observed
 
 #### Validity
 
-Observations: No requests were lost. All were processed
+**Observations:** No requests were lost. All were processed
 
 ### **Case 1c: Single instance of all microservices**: **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
 
 
 #### Container crashes
 
-Observations: Ingestor container crashed twice during the load test
+**Observations:** Ingestor container crashed twice during the load test
 
 #### Queue status
 ![120tpm-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-ingestor-input.png)
 ![240tpm-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-applog-input.png)
 ![240tpm-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor-input.png)
 
-Observations: 
+**Observations:** 
 > 300-400 message Pileup was observed in ingestor input queue corresponding to the container crash. Once the containers were up, they were quickly processed.
 > ~100 message pile-up was observed throughout the span of the test.
 
 #### Validity
 
-Observations: No requests were lost. All were processed
+**Observations:** No requests were lost. All were processed
 
 #### Conclusions:
 The system was able to handle loads up to 300TPM combined without any issues. When the load was increased beyond that, the ingestor microservice frequently crashed and as a result, we could observe pileup on the ingestor input queue. In the 3rd test, we could even observe pileup in registry.ingestor queue constantly. However, no container crash was observed.
@@ -360,38 +360,38 @@ The system was able to handle loads up to 300TPM combined without any issues. Wh
 
 #### Container crashes
 
-Observations: No container crashes observed the load test
+**Observations:** No container crashes observed the load test
 
 #### Queue status
 ![240tpm-3dep-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-3dep-ingestor-input.png)
 ![240tpm-3dep-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry%20-applog.png)
 
-Observations: 
+**Observations:** 
 1. pile up of up to 25-30 messages on average was observed on both ingestor and registry.ingestor input queue
 
 #### Validity
 
-Observations: No requests were lost. All were processed
+**Observations:** No requests were lost. All were processed
 
 ## Case 2b: 5 instances of all microservices with **getData, getStatus**: 240 TPM, **getHistory**: 240 TPM and **getAllHistory**: 80 TPM
 
 #### Container crashes
 
-Observations: No container crashes observed the load test
+**Observations:** No container crashes observed the load test
 
 #### Queue status
 ![240tpm-5dep-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-5dep-ingestor-input.png)
 ![240tpm-5dep-registry-applog-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry%20-applog.png)
 ![240tpm-5dep-registry-ingestor-input](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/240tpm-registry-ingestor.png)
 
-Observations: 
+**Observations:** 
 1. pile-up of up to 3k messages on average was observed on registry.applog queue
 2. ~100-150 messages pile up was observed on registry.ingestor queue.
 3. No pile-up was observed on the ingestor input queue.
 
 #### Validity
 
-Observations: No requests were lost. All were processed
+**Observations:** No requests were lost. All were processed
 
 
 #### Conclusions:
@@ -410,7 +410,7 @@ In the middle of tests, ingestor and registry services are scaled down and scale
 ### Jmeter result:
 ![jmeter-result](https://github.com/airavata-courses/CloudElves/blob/HW2/loadtest/complete-system-new/images/fault-tolerance-jmeter.png)
 
-Observations:
+**Observations:**
 
 1. We can see that corresponding to the scale down of services the service's corresponding input queues have pile ups. However, once the services are scaled up back, all the messages are quickly processed and system returns back to its normal processing.
 2. When all the instances are brought down, we can observe in the Jmeter result that the HTTP requests have failed. Specifically, log fetching is implemented as HTTP calls and we can see failures in those requests.
