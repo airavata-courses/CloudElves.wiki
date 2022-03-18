@@ -9,7 +9,7 @@
 
 ---
 
-## Installing Jenkins on XSEDE Jetstream Ubuntu 20.04 👍 
+## Installing Jenkins on XSEDE Jetstream Ubuntu 20.04 👍 (Amol Sangar)
 ### HOW TO INSTALL
 - https://linuxize.com/post/how-to-install-jenkins-on-ubuntu-20-04/
 
