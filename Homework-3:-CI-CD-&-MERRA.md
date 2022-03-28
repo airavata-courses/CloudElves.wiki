@@ -88,9 +88,9 @@ node  -v
 
 ## Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
 
-### Local installation using docker
+We are using [Zenko Cloudserver] (https://www.zenko.io/cloudserver/), an S3 compatible object store service.
 
-We are using 9Zenko Cloudserver] (https://www.zenko.io/cloudserver/), an S3 compatible object store service.
+### Local installation using docker
 
 To run with a file backend, run the following command:
 
