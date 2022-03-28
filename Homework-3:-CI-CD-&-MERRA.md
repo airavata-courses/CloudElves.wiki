@@ -1,15 +1,15 @@
-# CI/CD setup for existing project
-
-# Addition of MERRA data pane
+# CI/CD setup for existing project & Addition of MERRA data pane
 
 
 ## Deploying Kubernetes on XSEDE Jetstream 👍 
-- https://www.xsede.org/documents/10165/2374841/kubernetes.pdf/3e1f0d0e-9bb4-422b-a0de-d72770931d28
 
+- https://www.xsede.org/documents/10165/2374841/kubernetes.pdf/3e1f0d0e-9bb4-422b-a0de-d72770931d28
+- Refer to the document [here] (https://github.com/airavata-courses/CloudElves/blob/kubernetes/README.md) to deploy a kubernetes cluster and connect to it 
 
 ---
 
 ## Installing Jenkins on XSEDE Jetstream Ubuntu 20.04 👍 (Amol Sangar)
+
 ### HOW TO INSTALL
 - https://linuxize.com/post/how-to-install-jenkins-on-ubuntu-20-04/
 
@@ -85,3 +85,44 @@ node  -v
 - https://faun.pub/ci-cd-pipeline-using-jenkins-to-deploy-on-kubernetes-cf2fd5e185b8
 - https://www.magalix.com/blog/create-a-ci/cd-pipeline-with-kubernetes-and-jenkins
 - https://www.jenkins.io/doc/book/pipeline/docker/
+
+## Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
+
+### Local installation using docker
+
+We are 
+
+To run with a file backend, run the following command:
+
+```
+mkdir -m 700 $(pwd)/dataPath
+mkdir -m 700 $(pwd)/metadataPath
+docker run -d --name s3server -e S3DATAPATH="$(pwd)/dataPath" -e S3METADATAPATH="$(pwd)/metadataPath" -p 8000:8000 scality/cloudserver
+```
+
+To run with an in-memory backend, run the following command:
+
+```
+docker run -d --name s3server -p 8000:8000 scality/cloudserver-latest
+```
+
+#### Accessing with AWS S3 CLI
+
+Install AWS CLI from [here](https://aws.amazon.com/cli/)
+
+add the following into *~/.aws/creditials* file
+
+```
+[default]
+aws_access_key_id = accessKey1
+aws_secret_access_key = verySecretKey1
+region = us-east-1
+```
+
+After this, you can use the AWS CLI to access the local deployment of s3 using **--endpoint=http://localhost:8000** option as follows:
+
+```
+aws s3 ls --endpoint-url http://localhost:8000
+```
+
+### Deploying on Kubernetes (TBD)
