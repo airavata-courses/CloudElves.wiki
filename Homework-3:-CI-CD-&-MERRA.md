@@ -90,7 +90,7 @@ node  -v
 
 ### Local installation using docker
 
-We are 
+We are using 9Zenko Cloudserver] (https://www.zenko.io/cloudserver/), an S3 compatible object store service.
 
 To run with a file backend, run the following command:
 
@@ -126,3 +126,9 @@ aws s3 ls --endpoint-url http://localhost:8000
 ```
 
 ### Deploying on Kubernetes (TBD)
+
+
+# References
+
+* https://s3-server.readthedocs.io/en/latest/index.html
+* https://docs.aws.amazon.com/cli/latest/reference/s3/
