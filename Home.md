@@ -5,4 +5,4 @@ Welcome to the CloudElves wiki!
 
 [**Homework 2: Scalability**](https://github.com/airavata-courses/CloudElves/wiki/Homework-2:-Scalability)
 
-[**Homework 3: CI/CD & MERRA**](https://github.com/airavata-courses/CloudElves/wiki/Homework-3:-CI-CD-&-MERRA)
+[**Homework 3: CI/CD & MERRA**](https://github.com/airavata-courses/CloudElves/wiki/Homework-3:-CI-CD,-Kubernetes,-and-other-components)
