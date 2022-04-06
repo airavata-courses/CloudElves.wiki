@@ -8,24 +8,22 @@
 
 ---
 
-### Installing Jenkins on XSEDE Jetstream Ubuntu 20.04 👍 (Amol Sangar)
+### CICD Setup on XSEDE Jetstream Ubuntu 20.04 (Amol Sangar)
 
-#### HOW TO INSTALL
+#### Jenkins Setup
 - https://linuxize.com/post/how-to-install-jenkins-on-ubuntu-20-04/
 
 ```
 sudo apt update
-sudo apt install openjdk-11-jdk
-```
 
-```
+sudo apt install openjdk-11-jdk
+
 wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo apt-key add -
-```
-```
+
 sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
-```
-```
+
 sudo apt update
+
 sudo apt install jenkins
 ```
 
@@ -53,7 +51,23 @@ grep docker /etc/group
 sudo systemctl restart jenkins 
 ```
 
----
+#### Install Plugins
+- git.
+- pipeline.
+- CloudBees Docker Build and Publish.
+- GitHub
+
+#### After plugins run these steps to avoid git origin error if found
+- **Error** 
+```
+Error fetching remote repo 'origin'
+Caused by: hudson.plugins.git.GitException: Command "git fetch --tags --force --progress -- https://github.com/airavata-courses/CloudElves.git +refs/heads/*:refs/remotes/origin/*" returned status code 128:
+```
+- **Solution**
+```
+git config --global --unset credential.helper
+git config --system --unset credential.helper
+```
 
 #### Dependent software (To execute shell commands)
 - **NodeJS 14 or above:**
@@ -67,25 +81,129 @@ sudo apt -y install nodejs
 node  -v
 ```
 
-- **NPM:** ```sudo apt install npm```
+- **Npm:** ```sudo apt install npm```
 
 - **Python:** already present on jetstream
 
----
-
-### OPTIONS TO CONNECT TO KUBERNETES THROUGH JENKINS
+#### Options to connect to Kubernetes cluster through Jenkins
 1. Use Jenkins Kubernetes
 2. Use Ansible playbook
 3. Use Helm charts
 4. Handle shell scripts manually
 
-2,3,4 requires ssh ing into the K8s master 
+- 2,3,4 requires ssh ing into the K8s master 
 
-### References -
+- Option selected: **Ansible**
+
+- Ansible is used to deploy our application to Kubernetes as this is an agentless mechanism and doesn't depend upon configuration files (kubeconfig) or other dependencies. 
+
+#### References -
 - https://faun.pub/ci-cd-pipeline-using-jenkins-to-deploy-on-kubernetes-cf2fd5e185b8
 - https://www.magalix.com/blog/create-a-ci/cd-pipeline-with-kubernetes-and-jenkins
 - https://www.jenkins.io/doc/book/pipeline/docker/
 
+### Ansible Setup (Amol Sangar)
+
+#### Install Ansible
+```
+sudo pip3 install ansible
+```
+- Verify installation (in new shell)
+```
+ansible --version
+```
+
+#### Install roles
+```
+ansible-galaxy install geerlingguy.docker
+ansible-galaxy install geerlingguy.jenkins
+```
+
+#### Install required modules on both source and target instances (Very important)
+```
+sudo pip install openshift pyyaml kubernetes
+```
+
+#### Connect Ansible to Kubernetes
+
+- Generate Public Private key on Jenkins Machine
+```
+ssh-keygen -t rsa
+```
+
+- Copy public key to Kubernetes Master VM Authorized Keys
+```
+scp ~/.ssh/id_rsa.pub username@host_ip
+
+mkdir -p ~/.ssh
+
+touch ~/.ssh/authorized_keys
+
+cat ~/id_rsa.pub >> ~/.ssh/authorized_keys
+```
+
+- SSH into machine
+
+```
+ssh username@host
+ssh -i ~/.ssh/old_keys/host2_key username@host
+
+Ex - ssh -i elves_key madhkr@149.165.157.38
+```
+
+#### Create a 'ansible-host-inventory' file on Jenkins machine
+- Path: /etc/ansible-host-inventory
+```
+[kubernetesMaster]
+149.165.157.38 ansible_ssh_user=<user_name> ansible_python_interpreter="/usr/bin/python3"
+```
+
+#### Create playbook
+```
+- hosts: kubernetesMaster
+  gather_facts: false
+  vars:
+    version: "{{version}}"
+    ansible_ssh_private_key_file: "/home/exouser/.ssh/elves_key"
+  tasks:
+    - name: Update deploy
+      k8s:
+        state: present
+        validate_certs: no
+        definition: "{{ lookup('file', 'forecast.yml') | replace ('TAG',version) }}"
+        namespace: default
+```
+
+#### Run ansible playbook
+```
+ansible-playbook -i /etc/ansible-host-inventory playbook.yml --extra-vars "version=3"
+```
+
+- To use a non-default private key
+```
+ansible-playbook -i /etc/ansible-host-inventory playbook.yml --extra-vars "version=3" --private-key=/home/exouser/.ssh/elves_key
+```
+
+#### Common Error 
+```
+An exception occurred during task execution. To see the full traceback, use -vvv. The error was: ModuleNotFoundError: No module named 'kubernetes'
+```
+- Use this to resolve: 
+- https://stackoverflow.com/questions/60866755/ansible-k8s-module-failed-to-import-the-required-python-library-openshift-on
+
+#### Install on both source and target instances
+```
+sudo pip install openshift pyyaml kubernetes
+or
+sudo pip3 install openshift pyyaml kubernetes --user
+```
+
+#### References - 
+- https://www.sergiosanchez.com/posts/deploy-eks/
+- https://stackoverflow.com/questions/61489733/jenkins-pipeline-refering-to-ssh-keys-in-ansible-and-terraform
+- https://serverfault.com/questions/1038540/how-to-run-jenkins-build-in-multiple-servers-with-ssh-key
+
+--- 
 
 ### Continuous Integration and Continuous Deployment (Ayush Sanghavi): 
 
