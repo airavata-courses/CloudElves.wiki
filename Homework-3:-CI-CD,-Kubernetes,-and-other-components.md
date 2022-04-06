@@ -1,16 +1,16 @@
 # CI/CD setup for existing project & Addition of MERRA data pane
 
 
-## Deploying Kubernetes on XSEDE Jetstream 👍 (Ayush Sanghavi)
+### Deploying Kubernetes on XSEDE Jetstream 👍 (Ayush Sanghavi)
 
 - https://www.xsede.org/documents/10165/2374841/kubernetes.pdf/3e1f0d0e-9bb4-422b-a0de-d72770931d28
 - Refer to the document [here] (https://github.com/airavata-courses/CloudElves/blob/kubernetes/README.md) to deploy a kubernetes cluster and connect to it 
 
 ---
 
-## Installing Jenkins on XSEDE Jetstream Ubuntu 20.04 👍 (Amol Sangar)
+### Installing Jenkins on XSEDE Jetstream Ubuntu 20.04 👍 (Amol Sangar)
 
-### HOW TO INSTALL
+#### HOW TO INSTALL
 - https://linuxize.com/post/how-to-install-jenkins-on-ubuntu-20-04/
 
 ```
@@ -87,9 +87,9 @@ node  -v
 - https://www.jenkins.io/doc/book/pipeline/docker/
 
 
-## Continuous Integration and Continuous Deployment : 
+### Continuous Integration and Continuous Deployment (Ayush Sanghavi): 
 
-### Generalized stages for each microservices : 
+#### Generalized stages for each microservices : 
 #### Created 5 new branches for CI : 
 - Listed are the branch links : 
 
@@ -107,17 +107,19 @@ node  -v
 
 ![Generalized stages](https://github.com/airavata-courses/CloudElves/blob/Develop-docs/docs/CI:CD.png)
 
+- As soon as the developer makes changes, the hook will trigger the Jenkins pipeline and the respective stages will start. Firstly, for some services, local build will take place, once the dependencies are correctly installed, and the build is successful, for some services, unit testing will take place, new docker image will be built and published to docker hub. The pipeline will then checkout with the Ansible Deployment GitHub branch and deployed to kubernetes clusters. 
+
 
 - All Deployment yml files in the branch [Ansible-K8s-deployments](https://github.com/airavata-courses/CloudElves/tree/ansible-k8s-deployments)
 
 - Created playbook yml files for each service
 
 
-## Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
+#### Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
 
 We are using [Zenko Cloudserver] (https://www.zenko.io/cloudserver/), an S3 compatible object store service.
 
-### Local installation using docker
+#### Local installation using docker
 
 To run with a file backend, run the following command:
 
