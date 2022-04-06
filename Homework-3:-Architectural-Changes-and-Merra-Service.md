@@ -29,6 +29,14 @@ The two levels of cache are:
 1. L1-Cache
 2. L2-Cache
 
+### Caching for Nexrad 
+
+The Nexrad data is downloaded for a time range and a particular radar station. Each request results in multiple file downloads which are then converted and used to plot the graphs. The converted files are cached in local s3 and tagged in the registry against the specified time range and radar station. When a new request comes for the same radar station and an overlapping time range, the data for the overlapping time range is downloaded from the local s3 and the remaining data (if any) will be downloaded from nexrad AWS s3.
+
+### Caching for Merra
+
+The Merra data is downloaded for a date range and a particular variable (one file per day). Each request results in the download of a number of files equal to the number of days in the requested date range. Each of the downloaded files is converted and uploaded to s3 and tagged in the registry against the date and variable. When a new request comes, for each date in the date range the cache is looked up and available files are downloaded. The remaining files will be downloaded and converted from Mera source.
+
 ### L1-Cache (implemented by Amol Sangar)
 
 ### L2-Cache (implemented by Madhavan Kalkunte Ramachandra)
@@ -51,4 +59,7 @@ Following are the considerations in designing the L2-Cache:
 2. If a similar request is under process anywhere across the system, the worker (consumer) must wait for it to conclude. 
 3. Every worker must specify an estimated time to complete the request (i.e download, convert, and upload to s3) beyond which, another request must be allowed to process the data.
 
-The synchronized access to the cache is achieved by using a distributed locking algorithm based on Redis called [REDLOCK](https://redis.io/docs/reference/patterns/distributed-locks/). The updates to cache (writes and deletes) are considered and treated as **critical section**. The redlock algorithm ensures that only one worker (among multiple threads of the same node or across multiple nodes) acquires a lock. For a given data we generate a lock name that is unique for the data requested - this ensures that even across multiple nodes when requested for same data, they try to acquire same lock.
+The synchronized access to the cache is achieved by using a distributed locking algorithm based on Redis called [REDLOCK](https://redis.io/docs/reference/patterns/distributed-locks/). The updates to cache (writes and deletes) are considered and treated as **critical section**. The redlock algorithm ensures that only one worker (among multiple threads of the same node or across multiple nodes) acquires a lock. For a given data we generate a lock name that is unique for the data requested - this ensures that even across multiple nodes when requested for the same data, they try to acquire the same lock. The Redlock ensures that only one thread gets the lock and hence gets to process the data and update the cache. After its completion, the other threads will find the data available in cache and hence does not result in a fresh download.
+
+The following diagram illustrates the lock acquiring process.
+
