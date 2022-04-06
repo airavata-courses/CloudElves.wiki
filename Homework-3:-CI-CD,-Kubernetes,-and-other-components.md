@@ -1,7 +1,7 @@
 # CI/CD setup for existing project & Addition of MERRA data pane
 
 
-## Deploying Kubernetes on XSEDE Jetstream 👍 
+## Deploying Kubernetes on XSEDE Jetstream 👍 (Ayush Sanghavi)
 
 - https://www.xsede.org/documents/10165/2374841/kubernetes.pdf/3e1f0d0e-9bb4-422b-a0de-d72770931d28
 - Refer to the document [here] (https://github.com/airavata-courses/CloudElves/blob/kubernetes/README.md) to deploy a kubernetes cluster and connect to it 
@@ -85,6 +85,33 @@ node  -v
 - https://faun.pub/ci-cd-pipeline-using-jenkins-to-deploy-on-kubernetes-cf2fd5e185b8
 - https://www.magalix.com/blog/create-a-ci/cd-pipeline-with-kubernetes-and-jenkins
 - https://www.jenkins.io/doc/book/pipeline/docker/
+
+
+## Continuous Integration and Continuous Deployment : 
+
+### Generalized stages for each microservices : 
+#### Created 5 new branches for CI : 
+- Listed are the branch links : 
+
+- [CI branch for forecast](https://github.com/airavata-courses/CloudElves/tree/ci/forecast)
+
+- [CI branch for gateway](https://github.com/airavata-courses/CloudElves/tree/ci/gateway)
+
+- [CI branch for ingestor](https://github.com/airavata-courses/CloudElves/tree/ci/ingestor)
+
+- [CI branch for registry](https://github.com/airavata-courses/CloudElves/tree/ci/registry)
+
+- [CI branch for ui](https://github.com/airavata-courses/CloudElves/tree/ci/ui)
+
+- Created Jenkinsfile for each microservice with respective configuration and stages : 
+
+![Generalized stages](https://github.com/airavata-courses/CloudElves/blob/Develop-docs/docs/CI:CD.png)
+
+
+- All Deployment yml files in the branch [Ansible-K8s-deployments](https://github.com/airavata-courses/CloudElves/tree/ansible-k8s-deployments)
+
+- Created playbook yml files for each service
+
 
 ## Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
 
