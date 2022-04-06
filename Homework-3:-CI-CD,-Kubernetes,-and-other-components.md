@@ -1,7 +1,7 @@
 # CI/CD setup for existing project & Addition of MERRA data pane
 
 
-### Deploying Kubernetes on XSEDE Jetstream 👍 (Ayush Sanghavi)
+### Deploying Kubernetes on XSEDE Jetstream 👍 
 
 - https://www.xsede.org/documents/10165/2374841/kubernetes.pdf/3e1f0d0e-9bb4-422b-a0de-d72770931d28
 - Refer to the document [here] (https://github.com/airavata-courses/CloudElves/blob/kubernetes/README.md) to deploy a kubernetes cluster and connect to it 
