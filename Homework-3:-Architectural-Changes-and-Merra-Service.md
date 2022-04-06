@@ -63,3 +63,8 @@ The synchronized access to the cache is achieved by using a distributed locking 
 
 The following diagram illustrates the lock acquiring process.
 
+![](https://github.com/airavata-courses/CloudElves/blob/deployments/project3-images/l2-cache.jpg)
+
+# Overall workflow of a data plot request
+
+![](https://github.com/airavata-courses/CloudElves/blob/deployments/project3-images/p3-workflow.jpg)
