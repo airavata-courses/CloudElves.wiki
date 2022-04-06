@@ -37,7 +37,19 @@ The Nexrad data is downloaded for a time range and a particular radar station. E
 
 The Merra data is downloaded for a date range and a particular variable (one file per day). Each request results in the download of a number of files equal to the number of days in the requested date range. Each of the downloaded files is converted and uploaded to s3 and tagged in the registry against the date and variable. When a new request comes, for each date in the date range the cache is looked up and available files are downloaded. The remaining files will be downloaded and converted from Mera source.
 
+
 ### L1-Cache (implemented by Amol Sangar)
+L1 cache is responsible to store recently downloaded files. L1 cache implements an LRU policy based on a fixed count. This fixed count can be configured by setting the 'l1_cache_capacity' environment variable.
+
+#### Pseudocode
+- When the request arrives, check if the file is present in the cache based on the dates. If the file is present, then its last access time is refreshed and the file is not deleted immediately.
+- At the end of the request, update the cache to remove items based on the policy. If the current cache file count exceeds the fixed count, the files are removed from the cache.
+
+#### Synchronization
+Mutexes are used to make sure data is available when 2 requests are in the update(1) and delete(2) phase respectively. This ensures that the files are available in the cache when a process is trying to access the file which is scheduled to be deleted by the other process.
+
+If the file is not found in L1 cache, then only its checked in L2 cache.
+
 
 ### L2-Cache (implemented by Madhavan Kalkunte Ramachandra)
 
