@@ -97,7 +97,7 @@ node  -v
 
 - Ansible is used to deploy our application to Kubernetes as this is an agentless mechanism and doesn't depend upon configuration files (kubeconfig) or other dependencies. 
 
-#### References -
+#### References
 - https://faun.pub/ci-cd-pipeline-using-jenkins-to-deploy-on-kubernetes-cf2fd5e185b8
 - https://www.magalix.com/blog/create-a-ci/cd-pipeline-with-kubernetes-and-jenkins
 - https://www.jenkins.io/doc/book/pipeline/docker/
@@ -198,7 +198,7 @@ or
 sudo pip3 install openshift pyyaml kubernetes --user
 ```
 
-#### References - 
+#### References
 - https://www.sergiosanchez.com/posts/deploy-eks/
 - https://stackoverflow.com/questions/61489733/jenkins-pipeline-refering-to-ssh-keys-in-ansible-and-terraform
 - https://serverfault.com/questions/1038540/how-to-run-jenkins-build-in-multiple-servers-with-ssh-key
@@ -275,7 +275,7 @@ aws s3 ls --endpoint-url http://localhost:8000
 ### Deploying on Kubernetes (TBD)
 
 
-# References
+#### References
 
 * https://s3-server.readthedocs.io/en/latest/index.html
 * https://docs.aws.amazon.com/cli/latest/reference/s3/
