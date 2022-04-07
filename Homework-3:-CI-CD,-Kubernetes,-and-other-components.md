@@ -205,7 +205,7 @@ sudo pip3 install openshift pyyaml kubernetes --user
 
 --- 
 
-### Continuous Integration and Continuous Deployment (Ayush Sanghavi): 
+## Continuous Integration and Continuous Deployment (Ayush Sanghavi): 
 
 #### Generalized stages for each microservices : 
 #### Created 5 new branches for CI : 
