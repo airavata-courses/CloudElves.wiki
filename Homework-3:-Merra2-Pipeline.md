@@ -1,7 +1,7 @@
 ### Flow Diagram
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/41895348/162098332-780e4d59-30b2-4868-bd17-621e21aa5ede.png" width="700" height="800" > </img>
+<img src="https://user-images.githubusercontent.com/41895348/162099227-12d3a851-2f09-410b-bd47-5cdaab9df73a.png" width="600" height="700" > </img>
 </p>
 
 ### Detailed Explanation
