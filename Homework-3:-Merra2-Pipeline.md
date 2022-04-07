@@ -1,3 +1,4 @@
+## Merra 2 Service (implemented by Amol Sangar)
 ### Flow Diagram
 
 <p align="center">
@@ -26,3 +27,17 @@
 - The generated graphs are then uploaded to AWS S3 Bucket.
 
 - The final step is to delete the downloaded NetCDF files and the generated graphs but retain the converted files according to the cache policy.
+
+---
+
+### Data Conversion References
+- http://www.atmos.albany.edu/facstaff/ktyle/atm533/core/week10/03Raster_MultipleBands.html
+- https://www.earthdatascience.org/courses/use-data-open-source-python/hierarchical-data-formats-hdf/use-netcdf-in-python-xarray/
+- https://docs.dea.ga.gov.au/notebooks/Frequently_used_code/Opening_GeoTIFFs_NetCDFs.html
+- https://geoexamples.com/other/2019/02/08/cog-tutorial.html/
+
+- **GDAL Error: gdal-config not found**
+  - https://stackoverflow.com/questions/12141422/error-gdal-config-not-found-while-installing-r-dependent-packages-whereas-gdal
+
+- **RuntimeError when installing rioxarray**
+  - https://stackoverflow.com/questions/65236803/runtimeerror-when-installing-rioxarray
