@@ -184,7 +184,7 @@ ansible-playbook -i /etc/ansible-host-inventory playbook.yml --extra-vars "versi
 ansible-playbook -i /etc/ansible-host-inventory playbook.yml --extra-vars "version=3" --private-key=/home/exouser/.ssh/elves_key
 ```
 
-#### Common Error 
+#### Common Error 1
 ```
 An exception occurred during task execution. To see the full traceback, use -vvv. The error was: ModuleNotFoundError: No module named 'kubernetes'
 ```
@@ -197,6 +197,15 @@ sudo pip install openshift pyyaml kubernetes
 or
 sudo pip3 install openshift pyyaml kubernetes --user
 ```
+
+#### Common Error 2
+```
+fatal: [149.165.154.195]: UNREACHABLE! => 
+{"changed": false, "msg": "Failed to connect to the host via ssh: Host key verification failed.", "unreachable": true}
+```
+- **Add key to known hosts in Jenkins workspace at /var/lib/jenkins/.ssh/known_hosts**
+- SSH from VM/machine first. Copy key from **.ssh/known_hosts** to **/var/lib/jenkins/.ssh/known_hosts**
+
 
 #### References
 - https://www.sergiosanchez.com/posts/deploy-eks/
