@@ -8,9 +8,9 @@
 
 ---
 
-### CICD Setup on XSEDE Jetstream Ubuntu 20.04 (Amol Sangar)
+## CICD Setup on XSEDE Jetstream Ubuntu 20.04 (Amol Sangar)
 
-#### Jenkins Setup
+## Jenkins Setup
 - https://linuxize.com/post/how-to-install-jenkins-on-ubuntu-20-04/
 
 ```
@@ -102,7 +102,7 @@ node  -v
 - https://www.magalix.com/blog/create-a-ci/cd-pipeline-with-kubernetes-and-jenkins
 - https://www.jenkins.io/doc/book/pipeline/docker/
 
-### Ansible Setup (Amol Sangar)
+## Ansible Setup (Amol Sangar)
 
 #### Install Ansible
 ```
