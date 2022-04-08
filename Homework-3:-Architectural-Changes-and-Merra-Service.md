@@ -1,3 +1,12 @@
+# Accessing Elves Weather App
+
+add the following entry to /etc/hosts
+```
+sudo vi /etc/hosts
+149.165.157.38 elves.weatherapp.com
+```
+Access the application using the link - [](elves.weatherapp.com:30010)
+
 # Major Changes
 
 Following are the key changes implemented in this iteration
