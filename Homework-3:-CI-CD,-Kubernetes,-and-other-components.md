@@ -216,6 +216,8 @@ sudo su -s /bin/bash jenkins
 - https://www.sergiosanchez.com/posts/deploy-eks/
 - https://stackoverflow.com/questions/61489733/jenkins-pipeline-refering-to-ssh-keys-in-ansible-and-terraform
 - https://serverfault.com/questions/1038540/how-to-run-jenkins-build-in-multiple-servers-with-ssh-key
+- https://unix.stackexchange.com/questions/321364/what-is-exactly-is-going-on-with-my-jenkins-user
+- https://blog.hsoi.com/2012/07/19/setting-up-jenkins-things-ive-learned-so-far/
 
 --- 
 
