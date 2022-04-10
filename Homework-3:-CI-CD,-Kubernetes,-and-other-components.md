@@ -206,6 +206,11 @@ fatal: [149.165.154.195]: UNREACHABLE! =>
 - **Add key to known hosts in Jenkins workspace at /var/lib/jenkins/.ssh/known_hosts**
 - SSH from VM/machine first. Copy key from **.ssh/known_hosts** to **/var/lib/jenkins/.ssh/known_hosts**
 
+**Alternate Solution**
+- Login as Jenkins user and ssh directly to the host
+```
+sudo su -s /bin/bash jenkins
+```
 
 #### References
 - https://www.sergiosanchez.com/posts/deploy-eks/
