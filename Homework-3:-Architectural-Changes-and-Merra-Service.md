@@ -5,7 +5,7 @@ add the following entry to /etc/hosts
 sudo vi /etc/hosts
 149.165.155.17 elves.weatherapp.com
 ```
-Access the application using the link - [Elves Weather App](elves.weatherapp.com:30010)
+Access the application using the link - [Elves Weather App](http://elves.weatherapp.com:30010/)
 
 Access Swagger-Ui for gateway: [Gateway Swagger](http://elves.weatherapp.com:30005/swagger-ui.html)
 
