@@ -8,6 +8,7 @@ sudo vi /etc/hosts
 Access the application using the link - [](elves.weatherapp.com:30010)
 
 Access Swagger-Ui for gateway: [Gateway Swagger](http://elves.weatherapp.com:30005/swagger-ui.html)
+
 Access Swagger-Ui for registry:  [Registry Swagger](http://elves.weatherapp.com:30001/swagger-ui.html)
 
 # Major Changes
