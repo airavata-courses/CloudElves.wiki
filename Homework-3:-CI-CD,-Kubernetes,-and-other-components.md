@@ -302,7 +302,7 @@ aws s3 ls --endpoint-url http://localhost:8000
 
 ### Deploying on Kubernetes 
 
-Use this ![script](https://github.com/airavata-courses/CloudElves/blob/deployments/deployments/new-cluster/s3/s3.sh) to deploy on kubernetes 
+Use this [script](https://github.com/airavata-courses/CloudElves/blob/deployments/deployments/new-cluster/s3/s3.sh) to deploy on kubernetes 
 
 #### References
 
