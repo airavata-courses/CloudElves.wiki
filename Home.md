@@ -8,3 +8,5 @@ Welcome to the CloudElves wiki!
 [**Homework 3: Architectural Changes & Merra Service**](https://github.com/airavata-courses/CloudElves/wiki/Homework-3:-Architectural-Changes-and-Merra-Service)
 
 [**Homework 3: CI/CD & MERRA**](https://github.com/airavata-courses/CloudElves/wiki/Homework-3:-CI-CD,-Kubernetes,-and-other-components)
+
+[**Homework 3: Merra Pipeline**](https://github.com/airavata-courses/CloudElves/wiki/Homework-3:-Merra2-Pipeline)
