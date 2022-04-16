@@ -4,11 +4,13 @@
 ### Deploying Kubernetes on XSEDE Jetstream 👍 
 
 - https://www.xsede.org/documents/10165/2374841/kubernetes.pdf/3e1f0d0e-9bb4-422b-a0de-d72770931d28
-- Refer to the document [here] (https://github.com/airavata-courses/CloudElves/blob/kubernetes/README.md) to deploy a kubernetes cluster and connect to it 
+- Refer to the document [here](https://github.com/airavata-courses/CloudElves/blob/kubernetes/README.md) to deploy a kubernetes cluster and connect to it 
 
 ---
 
 ## CICD Setup on XSEDE Jetstream Ubuntu 20.04 (Amol Sangar)
+
+#### Access our Jenkins [here](http://149.165.159.86:8080). Contact any of the team members for credentials.
 
 ## Jenkins Setup
 - https://linuxize.com/post/how-to-install-jenkins-on-ubuntu-20-04/
