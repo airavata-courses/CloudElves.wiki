@@ -12,13 +12,13 @@
 
 - [CI branch for forecast](https://github.com/airavata-courses/CloudElves/tree/ci/forecast)
 
-- [CI branch for gateway](https://github.com/airavata-courses/CloudElves/tree/ci/gateway)
+- [CI branch for gateway](https://github.com/airavata-courses/CloudElves/tree/HW3/gateway)
 
-- [CI branch for ingestor](https://github.com/airavata-courses/CloudElves/tree/ci/ingestor)
+- [CI branch for ingestor](https://github.com/airavata-courses/CloudElves/tree/HW3/ingestor-mera)
 
-- [CI branch for registry](https://github.com/airavata-courses/CloudElves/tree/ci/registry)
+- [CI branch for registry](https://github.com/airavata-courses/CloudElves/tree/HW3/registry)
 
-- [CI branch for ui](https://github.com/airavata-courses/CloudElves/tree/ci/ui)
+- [CI branch for ui](https://github.com/airavata-courses/CloudElves/tree/Develop-ui)
 
 - Created Jenkinsfile for each microservice with respective configuration and stages : 
 
