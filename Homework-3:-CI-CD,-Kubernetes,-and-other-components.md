@@ -261,7 +261,7 @@ sudo su -s /bin/bash jenkins
 
 
 
-#### Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
+## Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
 
 We are using [Zenko Cloudserver] (https://www.zenko.io/cloudserver/), an S3 compatible object store service.
 
