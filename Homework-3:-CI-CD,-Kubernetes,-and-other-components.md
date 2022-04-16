@@ -4,6 +4,45 @@
 - Refer to the document [here](https://github.com/airavata-courses/CloudElves/blob/kubernetes/README.md) to deploy a kubernetes cluster and connect to it 
 
 ---
+## Continuous Integration and Continuous Deployment (Ayush Sanghavi): 
+
+#### Generalized stages for each microservices : 
+#### Created 5 new branches for CI : 
+- Listed are the branch links : 
+
+- [CI branch for forecast](https://github.com/airavata-courses/CloudElves/tree/ci/forecast)
+
+- [CI branch for gateway](https://github.com/airavata-courses/CloudElves/tree/ci/gateway)
+
+- [CI branch for ingestor](https://github.com/airavata-courses/CloudElves/tree/ci/ingestor)
+
+- [CI branch for registry](https://github.com/airavata-courses/CloudElves/tree/ci/registry)
+
+- [CI branch for ui](https://github.com/airavata-courses/CloudElves/tree/ci/ui)
+
+- Created Jenkinsfile for each microservice with respective configuration and stages : 
+
+![Generalized stages](https://github.com/airavata-courses/CloudElves/blob/Develop-docs/docs/CI:CD.png)
+
+- As soon as the developer makes changes, the hook will trigger the Jenkins pipeline and the respective stages will start. Firstly, for some services, local build will take place, once the dependencies are correctly installed, and the build is successful, for some services, unit testing will take place, new docker image will be built and published to docker hub. The pipeline will then checkout with the Ansible Deployment GitHub branch and deployed to kubernetes clusters. 
+
+
+- All Deployment yml files in the branch [Ansible-K8s-deployments](https://github.com/airavata-courses/CloudElves/tree/ansible-k8s-deployments)
+
+- Created playbook yml files for each service
+
+### Stages for each service : 
+
+1) Forecast : Cleanup - > checkout to another branch - > locally build - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
+
+2) Gateway : Cleanup - > checkout to another branch - > locally build - > Run test cases - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
+
+3) Ingestor : Cleanup - > checkout to another branch - > locally build - > Run test cases - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
+
+4) Registry : Cleanup - > checkout to another branch - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
+
+5) UI : Cleanup - > checkout to another branch - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
+
 
 ## CICD Setup on XSEDE Jetstream Ubuntu 20.04 (Amol Sangar)
 
@@ -220,44 +259,6 @@ sudo su -s /bin/bash jenkins
 
 --- 
 
-## Continuous Integration and Continuous Deployment (Ayush Sanghavi): 
-
-#### Generalized stages for each microservices : 
-#### Created 5 new branches for CI : 
-- Listed are the branch links : 
-
-- [CI branch for forecast](https://github.com/airavata-courses/CloudElves/tree/ci/forecast)
-
-- [CI branch for gateway](https://github.com/airavata-courses/CloudElves/tree/ci/gateway)
-
-- [CI branch for ingestor](https://github.com/airavata-courses/CloudElves/tree/ci/ingestor)
-
-- [CI branch for registry](https://github.com/airavata-courses/CloudElves/tree/ci/registry)
-
-- [CI branch for ui](https://github.com/airavata-courses/CloudElves/tree/ci/ui)
-
-- Created Jenkinsfile for each microservice with respective configuration and stages : 
-
-![Generalized stages](https://github.com/airavata-courses/CloudElves/blob/Develop-docs/docs/CI:CD.png)
-
-- As soon as the developer makes changes, the hook will trigger the Jenkins pipeline and the respective stages will start. Firstly, for some services, local build will take place, once the dependencies are correctly installed, and the build is successful, for some services, unit testing will take place, new docker image will be built and published to docker hub. The pipeline will then checkout with the Ansible Deployment GitHub branch and deployed to kubernetes clusters. 
-
-
-- All Deployment yml files in the branch [Ansible-K8s-deployments](https://github.com/airavata-courses/CloudElves/tree/ansible-k8s-deployments)
-
-- Created playbook yml files for each service
-
-### Stages for each service : 
-
-1) Forecast : Cleanup - > checkout to another branch - > locally build - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
-
-2) Gateway : Cleanup - > checkout to another branch - > locally build - > Run test cases - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
-
-3) Ingestor : Cleanup - > checkout to another branch - > locally build - > Run test cases - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
-
-4) Registry : Cleanup - > checkout to another branch - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
-
-5) UI : Cleanup - > checkout to another branch - > Build docker image - > Publish to DockerHub - > Remove unused Docker image - > Checkout ansible deployments branch - > Deploy to Jetstreams
 
 
 #### Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
