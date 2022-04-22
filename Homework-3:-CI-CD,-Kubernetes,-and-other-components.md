@@ -8,6 +8,8 @@
 
 #### Generalized stages for each microservices : 
 #### Created 5 new branches for CI : 
+#### Access our Jenkins [here](http://149.165.159.86:8080). Contact any of the team members for credentials.
+
 - Listed are the branch links : 
 
 - [CI branch for forecast](https://github.com/airavata-courses/CloudElves/tree/ci/forecast)
