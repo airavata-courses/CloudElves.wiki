@@ -13,8 +13,9 @@ Access Swagger-Ui for registry:  [Registry Swagger](http://elves.weatherapp.com:
 
 ## Data Availability
 
-*Nexrad:* Data is available for almost all the listed stations till the current date.
-*Merra:* Data is available till 01/31/2022
+**Nexrad:** Data is available for almost all the listed stations till the current date.
+
+**Merra:** Data is available till 01/31/2022*
 
 # Major Changes
 
