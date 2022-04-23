@@ -10,3 +10,5 @@ Welcome to the CloudElves wiki!
 [**Homework 3: CI/CD & MERRA**](https://github.com/airavata-courses/CloudElves/wiki/Homework-3:-CI-CD,-Kubernetes,-and-other-components)
 
 [**Homework 3: Merra Pipeline**](https://github.com/airavata-courses/CloudElves/wiki/Homework-3:-Merra2-Pipeline)
+
+[**Homework 4: Custos Attaching Volumes to Worker Nodes**](https://github.com/airavata-courses/CloudElves/wiki/Homework-4:-Custos-Attaching-Volumes-to-Worker-Nodes)
