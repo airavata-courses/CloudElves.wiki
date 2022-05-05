@@ -39,3 +39,23 @@ In Performance testing, we plan to test the non functional aspects such as the s
 1. Load Test
 2. Stress Test
 3. Soak Test
+
+## Setup
+
+* Custos is deployed on a 3 Node Kubernetes cluster where all the 3 nodes act as worker nodes. Further, each node is a v1.Medium instance on Jetstream1 platform having 16GB Memory and 60 GB Storage.
+
+* All the services are deployed as a single instance. i.e replicas=1
+
+* No autoscaler setup
+
+## Load Test
+
+The objective of this test is to incrementally increase the load of the system over time and analyze system performance. This will help us in understanding the impact of high traffic/load on different APIs and the system's response towards it.
+
+We designed a load test with the following settings:
+1. create 100 users over 10 minutes.
+2. create 100 groups over 10 minutes.
+3. Repeatedly add/remove users from groups.
+4. Continuously fetch access tokens for created users.
+
+The above steps are repeated with increasing volumes to analyse the impact.
