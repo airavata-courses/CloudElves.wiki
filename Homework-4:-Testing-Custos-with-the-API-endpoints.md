@@ -9,12 +9,14 @@ Registering User :
 API - /user-management/v1.0.0/user 
 Request type : POST
 Header : {Authorization : Bearer API key}
-Params 👍 ` {`
-`"username":"UserA",`
-`"first_name":"Jhon",`
-`"last_name":"Creg",`
-`"email":"jhon@gmail.com",`
-`"password":"12345",`
-
-`"temporary_password":false`
-`}`
+Params 👍 
+```
+{
+"username":"UserA",
+"first_name":"Jhon",
+"last_name":"Creg",
+"email":"jhon@gmail.com",
+"password":"12345",
+"temporary_password":false`
+}`
+```
