@@ -162,6 +162,6 @@ We performed SOAP testing...<br>
 ![Screen Shot 2022-05-05 at 7 30 12 PM](https://user-images.githubusercontent.com/42059439/167043232-934f8ddf-4217-4a87-8813-9bf0e2809ca7.png)<br>
 ![Screen Shot 2022-05-05 at 7 30 36 PM](https://user-images.githubusercontent.com/42059439/167043233-f2177f8e-7097-4dcb-a31d-464580a7905c.png)<br>
 
-### Issues uncovered during Stress test:
+### Issues uncovered during SOAP test:
 
 
