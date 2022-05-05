@@ -63,7 +63,7 @@ The above steps are repeated with increasing volumes to analyse the impact.
 * Load Test 2 - 200 Threads run in 10 minutes.
 * Load Test 3 - 400 Threads run in 10 minutes.<br>
 
-## The Thread Groups created are as shown below:
+### The Thread Groups created are as shown below:
 ![Screen Shot 2022-05-05 at 6 05 40 PM](https://user-images.githubusercontent.com/42059439/167033413-e7ba2b4d-01f1-4912-add4-a22c3203a2c3.png)
 
 ### Results from Load Test:
@@ -136,3 +136,17 @@ Caused by: java.net.ConnectException: Connection refused
 ```
 
 It is evident in the above error log from GroupManagementService that the IOException/Netwrok errors are caused due to **iam-admin-core-service**
+
+
+## Stress Test:
+We performed stress testing with....<br>
+
+### Stress Test Results:
+![Screen Shot 2022-05-05 at 7 21 54 PM](https://user-images.githubusercontent.com/42059439/167042689-8a83ba7e-08c2-4652-a3b0-9cacd68cddf1.png)<br>
+![Screen Shot 2022-05-05 at 7 22 06 PM](https://user-images.githubusercontent.com/42059439/167042690-3623ee96-98ad-4ae3-923a-de2761107357.png)<br>
+![Screen Shot 2022-05-05 at 7 22 24 PM](https://user-images.githubusercontent.com/42059439/167042691-f2b5c616-f1c5-447a-bce5-f35616360754.png)<br>
+![Screen Shot 2022-05-05 at 7 22 48 PM](https://user-images.githubusercontent.com/42059439/167042692-b1917d92-af66-4376-950e-99fb84577ecd.png)<br>
+![Screen Shot 2022-05-05 at 7 23 17 PM](https://user-images.githubusercontent.com/42059439/167042693-7639c6f4-14f5-4c7a-85b4-9fdbf6234dab.png)<br>
+
+### Issues uncovered during Stress test
+
