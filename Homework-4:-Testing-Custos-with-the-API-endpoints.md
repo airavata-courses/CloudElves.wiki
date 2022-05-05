@@ -57,7 +57,31 @@ Body :
 ```
 
 
-### 3) Generating SSH credential
+### 3) Adding a user to a group
+
+Base URL : `https://js-157-36.jetstream-cloud.org:32036/`
+
+API endpoint: `/group-management/v1.0.0/user/group/membership`
+
+Request type : POST
+
+Header : {Authorization : Bearer API key}
+
+Params : No params
+
+Body : 
+```
+{
+"group_id":"30c93703-2843-46a4-9551-4ea5ccb7fa4d",
+"username":"UserA",
+"membership_type":"MEMBER"
+}
+```
+
+
+
+
+### 4) Generating SSH credential
 
 Base URL : `https://js-157-36.jetstream-cloud.org:32036/`
 
@@ -82,7 +106,7 @@ Body :
 
 
 
-### 4) Getting the SSH credential
+### 5) Getting the SSH credential
 
 Base URL : `https://js-157-36.jetstream-cloud.org:32036/`
 
