@@ -9,7 +9,7 @@ Registering User :
 API - /user-management/v1.0.0/user 
 Request type : POST
 Header : {Authorization : Bearer API key}
-Params :` {`
+Params 👍 ` {`
 `"username":"UserA",`
 `"first_name":"Jhon",`
 `"last_name":"Creg",`
