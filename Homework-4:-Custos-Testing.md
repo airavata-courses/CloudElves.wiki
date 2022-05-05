@@ -46,7 +46,10 @@ In Performance testing, we plan to test the non functional aspects such as the s
 
 * All the services are deployed as a single instance. i.e replicas=1
 
-* No autoscaler setup
+* No autoscaler setup. <br>
+
+### The Thread Groups created are as shown below:
+![Screen Shot 2022-05-05 at 6 05 40 PM](https://user-images.githubusercontent.com/42059439/167033413-e7ba2b4d-01f1-4912-add4-a22c3203a2c3.png)<br>
 
 ## Load Test
 
@@ -62,9 +65,6 @@ The above steps are repeated with increasing volumes to analyse the impact.
 * Load Test 1 - 100 Threads run in 10 minutes.
 * Load Test 2 - 200 Threads run in 10 minutes.
 * Load Test 3 - 400 Threads run in 10 minutes.<br>
-
-### The Thread Groups created are as shown below:
-![Screen Shot 2022-05-05 at 6 05 40 PM](https://user-images.githubusercontent.com/42059439/167033413-e7ba2b4d-01f1-4912-add4-a22c3203a2c3.png)
 
 ### Results from Load Test:
 
