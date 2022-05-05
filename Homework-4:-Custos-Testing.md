@@ -63,8 +63,11 @@ The above steps are repeated with increasing volumes to analyse the impact.
 * Load Test 2 - 200 Threads run in 10 minutes.
 * Load Test 3 - 400 Threads run in 10 minutes.<br>
 
-## The thread groups created are as shown below:
+## The Thread Groups created are as shown below:
 ![Screen Shot 2022-05-05 at 6 05 40 PM](https://user-images.githubusercontent.com/42059439/167033413-e7ba2b4d-01f1-4912-add4-a22c3203a2c3.png)
+
+### Results from Load Test:
+<>insertimage<>
 
 ### Issues uncovered during Load test
 
