@@ -61,10 +61,11 @@ We designed a load test with the following settings:
 3. Repeatedly add/remove users from groups.
 4. Continuously fetch access tokens for created users.
 
-The above steps are repeated with increasing volumes to analyse the impact.
-* Load Test 1 - 100 Threads run in 10 minutes.
-* Load Test 2 - 200 Threads run in 10 minutes.
-* Load Test 3 - 400 Threads run in 10 minutes.<br>
+The load we've considered is:
+1) 100 user creations in 10 minutes.
+2) 100 group creations in 10 minutes.
+3) 100 User Management actions per minute for 10 minutes.
+4) 100 Group Management actions per minute for 10 minutes.
 
 ### Results from Load Test:
 
@@ -178,10 +179,10 @@ OOM Reason
 The idea of soak test is to verify how the system performs on constant load over long durations. In this test we plan to run a smaller load (half the load from our load test), for 30 minutes. We expect to see much lower error rate and that no service to crash.
 
 The load we've considered is:
-1) 50 user creations in 10 minutes.
-2) 50 group creations in 10 minutes.
-3) 50 User Management actions per minute for 10 minutes.
-4) 50 Group Management actions per minute for 10 minutes.
+1) 150 user creations in 30 minutes.
+2) 150 group creations in 30 minutes.
+3) 50 User Management actions per minute for 30 minutes.
+4) 50 Group Management actions per minute for 30 minutes.
 
 ### SOAP Test Results:
 ![Screen Shot 2022-05-05 at 7 29 56 PM](https://user-images.githubusercontent.com/42059439/167043230-48029c5c-6b46-44ac-810e-28a2ddca6fce.png)<br>
