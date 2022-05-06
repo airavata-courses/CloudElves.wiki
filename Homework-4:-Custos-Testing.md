@@ -139,7 +139,15 @@ It is evident in the above error log from GroupManagementService that the IOExce
 
 
 ## Stress Test:
-We performed stress testing with....<br>
+In Stress testing, we plan to run a high throughput in a small window of time. This will test how our systems can handle sudden bursts of requests that are very common to occur in real-world scenarios.
+
+In this test, we have designed a JMeter script to start the requests slowly and after an instant, increase the throughput many folds and continue for a short duration (5-10 minutes) before completing.
+
+The load we've considered is:
+1) 300 user creations in 10 minutes
+2) 300 group creations in 10 minutes
+3) 300 User Management actions per minute for 10 minutes
+4) 300 Group Management actions per minute for 10 minutes.
 
 ### Stress Test Results:
 ![Screen Shot 2022-05-05 at 7 21 54 PM](https://user-images.githubusercontent.com/42059439/167042689-8a83ba7e-08c2-4652-a3b0-9cacd68cddf1.png)<br>
@@ -150,9 +158,30 @@ We performed stress testing with....<br>
 
 ### Issues uncovered during Stress test:
 
-## Soap Test:
-We performed SOAP testing...<br>
+Following were the issues uncovered during stress test:
+* Similar to load test, we see a lot of failures (up to 45%). The failure rate has even increased from the load test.
+* The majority of issues pertained to the network error caused by iam-admin-core-service.
+* However, during the course of this test, IAM-ADMIN-CORE-SERVICE crashed multiple times. 
+* The reason for crashing was **OOMKilled**, that is the container/pod ran out of memory and kubernetes had to terminate them.
 
+IAM-ADMIN-CORE-SERVICE crash
+
+![iam-admin-core-service-oom](https://user-images.githubusercontent.com/10600833/167045307-accb9124-a4f5-4367-a751-2bb3396fa138.png)
+
+OOM Reason
+
+![iam-admin-core-oom-reason](https://user-images.githubusercontent.com/10600833/167045342-c3ec9079-8723-4e72-b7d7-648c7c4e9e4b.png)
+
+**As we can observe from the above image, iam-admin-core-service is allocated only 500 MB of memory, and on load it is consuming much beyond the allocated and hence triggering kubernetes to kill the container.** This repeats over and over again during the stress test and hence we can see up to 9 restarts on the pod.
+
+## Soak Test:
+The idea of soak test is to verify how the system performs on constant load over long durations. In this test we plan to run a smaller load (half the load from our load test), for 30 minutes. We expect to see much lower error rate and that no service to crash.
+
+The load we've considered is:
+1) 50 user creations in 10 minutes.
+2) 50 group creations in 10 minutes.
+3) 50 User Management actions per minute for 10 minutes.
+4) 50 Group Management actions per minute for 10 minutes.
 
 ### SOAP Test Results:
 ![Screen Shot 2022-05-05 at 7 29 56 PM](https://user-images.githubusercontent.com/42059439/167043230-48029c5c-6b46-44ac-810e-28a2ddca6fce.png)<br>
@@ -162,6 +191,19 @@ We performed SOAP testing...<br>
 ![Screen Shot 2022-05-05 at 7 30 12 PM](https://user-images.githubusercontent.com/42059439/167043232-934f8ddf-4217-4a87-8813-9bf0e2809ca7.png)<br>
 ![Screen Shot 2022-05-05 at 7 30 36 PM](https://user-images.githubusercontent.com/42059439/167043233-f2177f8e-7097-4dcb-a31d-464580a7905c.png)<br>
 
-### Issues uncovered during SOAP test:
+### Observations from soap test:
+* We can see a much more stable response from the system. 
+* Up to 97% of the requests succeeded.
+* Other metrics such as response time, throughput etc remained constant throughout the test.
+* This suggests that system responds well to a constant low load.
 
+# Feedback based on Test Results
+
+* Majority of the issues were caused due to failure in iam-admin-core-service. This suggests that this service can act as a single-point of failure for the entire system.
+
+* Also, all the services are implemented in java springboot framework. It is advisable to allocate at least 1GB of container size for springboot applications. This is especially true for larger, complex systems because of the sheer number of dependencies in the project and the nature of spring to load these dependencies. A minor mismanagement might result in higher memory consumption.
+
+* Additionally, we can horizontally scale iam-admin-core-service to help share the load among multiple instances.
+ 
+* Overall, the system ran with single instance without autoscaler. Hence there is **no fault tolerance**, which is visible in the number of failures resulting due to a failed service.
 
